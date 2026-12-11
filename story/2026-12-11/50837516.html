@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Qwen-SVG · HN Daily</title>
+  <meta name="description" content="Contribute to QwenLM/Qwen-SVG development by creating an account on GitHub.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://espipj.github.io/hn-newspaper-site/story/2026-12-11/50837516.html">
+  <meta property="og:title" content="Qwen-SVG · HN Daily">
+  <meta property="og:description" content="Contribute to QwenLM/Qwen-SVG development by creating an account on GitHub.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://espipj.github.io/hn-newspaper-site/story/2026-12-11/50837516.html">
+  <meta property="og:site_name" content="HN Daily">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to article</a>
+<header class="masthead">
+  <p class="eyebrow"><a href="../../index.html">HN Daily</a> / <a href="../../archive/2026-12-11/index.html">Fri 11 Dec 2026</a></p>
+  <h1>Qwen-SVG</h1>
+  <p class="meta">github.com · 721 points · 102 comments · by theanonymousone</p>
+  <nav aria-label="Story links">
+    <a href="../../archive/2026-12-11/index.html">Edition</a>
+    <a href="../../archive/index.html">Archive</a>
+    <a href="https://github.com/espipj/hn-newspaper-site/releases/tag/hn-daily-2026-12-11">EPUB</a>
+    <a href="https://github.com/QwenLM/Qwen-SVG" rel="noreferrer">Original</a>
+    <a href="https://news.ycombinator.com/item?id=50837516" rel="noreferrer">HN discussion</a>
+  </nav>
+</header>
+<main id="main">
+  <p class="lede">Contribute to QwenLM/Qwen-SVG development by creating an account on GitHub.</p>
+  
+  <article class="article-text">
+    <p>📖 Chinese | 🌐 English</p>
+<p>🏠 Homepage | 📝 Blog | 📄 Paper</p>
+<p>Overview</p>
+<p>A central challenge in multimodal intelligence is semantic alignment across modalities. Language conveys explicit meaning through symbols, vision records changes in space and time as pixels, and audio captures acoustic dynamics as waveforms. Visual and audio signals are typically mapped into latent spaces to extract meaning, but these representations often remain implicit and difficult to interpret. To bridge this semantic gap at its root, we need an explicit, unified, and interpretable representation. This motivates our proposal:</p>
+<p>Qwen-SVG generates vision, language, and audio using a shared representation written entirely in code.</p>
+<p>Vision | Drawing with code 🎨 — Images and videos use &lt;path&gt; to draw shapes, &lt;linearGradient&gt; to depict light and shadow, and &lt;animateTransform&gt; to set objects in motion.</p>
+<p>Language | Writing with code ✍️ — &lt;text&gt; lays out multilingual text, while &lt;path&gt; traces letterforms and calligraphic strokes.</p>
+<p>Audio | Synthesizing sound with code 🎵 — &lt;cosine&gt; stores quantized cosine coefficients, and &lt;band&gt; represents low-level noise. A JavaScript decoder uses both to reconstruct speech, sound effects, and music.</p>
+<p>One code file for visuals, text, and sound</p>
+<p>The tea scene uses CodeImage for appearance, CodeVideo for motion, CodeLanguage for subtitles, and CodeAudio for sound. CodeImage draws Doraemon and his teacup. CodeVideo animates him lifting the cup, CodeLanguage displays his dialogue as subtitles, and CodeAudio encodes his voice. All four appear in a single SVG file. The browser renders the scene, and JavaScript decodes the audio. Watch the rendered video with sound (MP4) or download the source file (SVG) and open it in your browser. (If your browser blocks audio autoplay, click the scene to hear the sound.)</p>
+<p>Vision | Drawing with code</p>
+<p>CodeImage · Paths for shape and gradients for color</p>
+<p>CodeImage builds objects from &lt;path&gt; elements and basic shapes. Gradients such as &lt;linearGradient&gt; depict lighting and materials, while &lt;g&gt; groups elements by object or part. This structure makes it easy to find and edit individual parts of a rendered image. The photograph of lilacs and a teacup shows how a photo translates into code. Paths trace the outlines, gradients capture variations in the color of the petals and the tea, and opacity gives the glass its translucent appearance. View the rendered image (PNG) or download the image source (SVG) and open it in your browser.</p>
+<p>CodeVideo · Animating objects with timed transforms</p>
+<p>CodeVideo adds motion and timing to an image. It uses &lt;animateTransform&gt; or CSS @keyframes to move, rotate, and scale objects in a static scene. Parameters and keyframes specify how each object moves and when. Separate keyframe rules control the butterfly&#39;s wingbeats, its body posture, and its drift across the flowers. Watch the rendered video (MP4) or download the video source (SVG) and open it in your browser.</p>
+<p>Language | Writing with code</p>
+<p>CodeLanguage encodes both the text and the shapes of its characters. It supports editable multilingual typesetting and calligraphy drawn with vector paths. Text can take two forms.</p>
+<p>Typesetting with &lt;text&gt; preserves the characters and uses fonts, coordinates, and spacing to control the layout. Each line of the English poem Hope is the thing with feathers is a separate text element, so both the words and the layout can be edited directly.</p>
+<p>Writing with &lt;path&gt; captures character outlines and the paths of individual strokes. In “Spring Dawn,” each character has its own &lt;g&gt; group. The ink paths define its outline, and the median paths trace its strokes in writing order. The result is a poem written in vertical calligraphy. View the rendered stroke paths (PNG) or download the image source (SVG) and open it in your browser.</p>
+<p>Audio | Synthesizing sound with code</p>
+<p>CodeAudio represents speech, sound effects, and music through frequency components, energy values, and gain. Each &lt;cosine&gt; element stores quantized cosine coefficients for one window. The &lt;band&gt; elements describe the background energy envelope of low-level noise. The JavaScript decoder reads these parameters, synthesizes a waveform for each window, and adds the waveforms where adjacent windows overlap. The figure labels the resulting waveform WaveAudio. In this example, 107 lines of code reconstruct 73,168 audio samples.</p>
+<p>Click to download the decoded MP3, or Click to download SVG</p>
+<p>From curves to waveforms</p>
+<p>CodeImage draws a curve from a weighted combination of control points. CodeAudio reconstructs sound from a weighted combination of windowed cosine components. Adjusting a control point changes a shape in space, while adjusting a coefficient changes an oscillation over time. Both representations make those parameters explicit.</p>
+<p>Windowing and encoding</p>
+<p>CodeAudio divides the waveform into short, overlapping windows. It encodes their cosine coefficients using C-DCT, a transform based on the modified discrete cosine transform (MDCT). The Mandarin speech sample shown here uses a 16 kHz sampling rate, a 64 ms window, and a 32 ms hop. Each &lt;cosine&gt; element records the selected frequency-bin indices and their quantized coefficients for one window.</p>
+<p>Coefficients and gain</p>
+<p>bins stores frequency-bin indices and their signed coefficients. gainOffsetDb sets the gain offset of a window relative to its block. In this line from the clarinet waltz, the window at 9.536 seconds has a gain offset of −20 dB, and bin 50 has a quantized coefficient of −9.</p>
+<p>&lt;cosine at=&quot;9.536s&quot; gainOffsetDb=&quot;-20&quot; bins=&quot;50:-9&quot;/&gt;</p>
+<p>Conclusion</p>
+<p>Qwen-SVG goes beyond an attempt to unify vision, language, and audio generation through pure code. It explores a new paradigm for general intelligence: transforming the multimodal world from implicit, continuous signals into structured code that can be read, edited, composed, and executed. In this framework, the model does more than generate pixels and waveforms: it builds descriptions of the world that can be understood, modified, and executed. By releasing Qwen-SVG, we hope to help multimodal generation progress from “perceptual realism” to “semantic unity”, and from “black-box sampling” to “controllable creation”, while further connecting it with reasoning, tool use, and interaction with the environment.</p>
+<p>The expressive limits of SVG mean that Qwen-SVG cannot yet capture the full complexity of the real world; it is an initial exploration. Code, however, extends far beyond SVG and can serve as a unified medium connecting perception, reasoning, and action. We see this as a starting point toward a broader goal: the future of intelligence lies not only in generating the world&#39;s appearances, but also in understanding, writing, and running its underlying structures.</p>
+<p>Citation</p>
+<p>@misc{QwenSVG, title = {{Qwen-SVG}: Unified Vision-Language-Audio Generation via Pure Code Representation}, author = {Zhang, Zekai and Zhang, Yanran and Yin, Shengming and Yan, Kun and Xu, Xiao and Liu, Dayiheng and Zheng, Bo and Wu, Chenfei}, year={2026}, eprint={2612.15631}, archivePrefix={arXiv}, primaryClass={cs.AI}, url={https://arxiv.org/abs/2612.15631}, }</p>
+<p>Star History</p>
+  </article>
+  <p class="source-link"><a href="https://github.com/QwenLM/Qwen-SVG" rel="noreferrer">Continue reading at github.com →</a></p>
+  <p class="permalink">Permalink: <a href="https://espipj.github.io/hn-newspaper-site/story/2026-12-11/50837516.html">https://espipj.github.io/hn-newspaper-site/story/2026-12-11/50837516.html</a></p>
+</main>
+<footer>
+  <p><strong>EPUB:</strong> <a href="https://github.com/espipj/hn-newspaper-site/releases/tag/hn-daily-2026-12-11">Download the 2026-12-11 edition from GitHub Releases</a></p>
+  <p><a href="../../index.html">Today</a> · <a href="../../archive/index.html">All editions</a> · <a href="https://github.com/espipj/hn-newspaper">Source</a> · <a href="https://news.ycombinator.com">Hacker News</a></p>
+  <p class="small">Generated 11 Dec 2026, 09:30 UTC. No JavaScript, cookies or tracking.</p>
+</footer>
+</body>
+</html>
