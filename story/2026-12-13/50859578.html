@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portable Markdown – A PDF Alternative · HN Daily</title>
+  <meta name="description" content="Portable Markdown keeps text, styles, fonts and images in one editable .pmd file. Try the samples, open your own file or export a PDF in your browser.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://espipj.github.io/hn-newspaper-site/story/2026-12-13/50859578.html">
+  <meta property="og:title" content="Portable Markdown – A PDF Alternative · HN Daily">
+  <meta property="og:description" content="Portable Markdown keeps text, styles, fonts and images in one editable .pmd file. Try the samples, open your own file or export a PDF in your browser.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://espipj.github.io/hn-newspaper-site/story/2026-12-13/50859578.html">
+  <meta property="og:site_name" content="HN Daily">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to article</a>
+<header class="masthead">
+  <p class="eyebrow"><a href="../../index.html">HN Daily</a> / <a href="../../archive/2026-12-13/index.html">Sun 13 Dec 2026</a></p>
+  <h1>Portable Markdown – A PDF Alternative</h1>
+  <p class="meta">portablemarkdown.com · 558 points · 261 comments · by tilt</p>
+  <nav aria-label="Story links">
+    <a href="../../archive/2026-12-13/index.html">Edition</a>
+    <a href="../../archive/index.html">Archive</a>
+    <a href="https://github.com/espipj/hn-newspaper-site/releases/tag/hn-daily-2026-12-13">EPUB</a>
+    <a href="https://portablemarkdown.com" rel="noreferrer">Original</a>
+    <a href="https://news.ycombinator.com/item?id=50859578" rel="noreferrer">HN discussion</a>
+  </nav>
+</header>
+<main id="main">
+  <p class="lede">Portable Markdown keeps text, styles, fonts and images in one editable .pmd file. Try the samples, open your own file or export a PDF in your browser.</p>
+  
+  <article class="article-text">
+    <p>The interactive viewer requires JavaScript and WebAssembly. You can still read the article, report, invoice or form as plain text.</p>
+<p>Edit the text in Source or choose a thumbnail to try a style. Preview your changes in Pages and select Download .pmd to save them before switching documents. Drop your own .pmd file anywhere on this page to open it. Your file stays in your browser.</p>
+<p>Inside a .pmd file</p>
+<p>The PMD 0.1 draft defines the file structure and Markdown syntax. The layout proposal for 0.2 specifies how to style the document and position its contents on the page. This viewer applies the proposed rules to left-to-right text.</p>
+<p>Select any example below to open its source in the viewer.</p>
+<p>File structure Each UTF-8 text file starts with %PMD-0.1 and ends with %PMD:end. The %PMD:meta and %PMD:body sections are required. All other sections are optional and follow the body. Metadata The metadata section can include a title, authors, a date, a language, a subject and keywords. Each entry takes one line, as in lang: en. Body The body uses a strict subset of CommonMark, a specification for Markdown. PMD adds tables, attributes and directives so you can give a heading an ID, group an image with its caption or add a form field. Styles A subset of CSS controls typography, colours, spacing and page breaks. In the report, a single rule gives the note its green border and shaded background. Fonts The file embeds each font it uses. Readers can see the same typefaces and line breaks without installing the fonts on their devices. Images PMD embeds PNG, JPEG and SVG images. The report stores its chart as SVG text, so you can edit each bar directly in the file. The PDF exporter preserves simple shapes and paths with solid colours as vector graphics. Tables Columns can hold text, numbers or dates. Tables support merged cells, captions and header rows that repeat across pages. In the invoice, the style displays 1238.00 as 1.238,00 without changing the stored value. Formulas Formulas on rows and columns let software check the values in a table. In the invoice, is=&quot;qty * price&quot; checks each line total in the Net column. Change a quantity and the viewer offers to recalculate the totals. Pages You can set the page size, margins, running headers, footers and numbering. In the article’s table of contents, :page{of=why} gives the page number of “Why fixed layout”. If the section moves, the number updates automatically. Columns You can balance text across columns or fill one column at a time. Headings and tables can span all columns. Recorded layout PMD measures positions in thousandths of a point and specifies how to round each calculation. The optional %PMD:layout section records the layout version and the position of every word, image and box. A viewer can display those pages directly. Forms The body defines text fields, checkboxes and groups of options. The %PMD:form section stores each answer on its own line. Filling in a field leaves the surrounding text in place. Comments The %PMD:comments section stores notes, replies and highlights. A note can refer to the whole document or to a specific passage without shifting the text on the page. Signatures PMD 0.1 reserves a section for signatures. The draft leaves signing and verification for a future version.</p>
+<p>How software reads PMD</p>
+<p>The body preserves headings, paragraphs, lists and tables in reading order. Accounting software, for example, can read quantities and prices directly from the invoice table without analysing the page layout.</p>
+<p>This summary shows the open document’s structure, including any form answers and comments. It updates as you edit the source.</p>
+<p>The layout connects each word, image, link and field to its source in the body. The PDF exporter uses these connections to tag the document with its reading order, image descriptions and language changes. It marks running headers and page numbers so screen readers can skip them.</p>
+<p>In the viewer, you can select and search text, use the keyboard to follow links and fill in forms directly on the page.</p>
+<p>Export the open document</p>
+<p>Download a tagged PDF for sharing or printing, an SVG of the first page or the document structure as JSON. Your browser creates each file locally.</p>
+<p>Use PMD from the command line</p>
+<p>The Rust reference implementation includes the pmd command. With Git and Rust installed, run these commands to check the sample report, create a PDF, save each page as an SVG and print the document structure as JSON.</p>
+<p>git clone --recurse-submodules https://github.com/portable-markdown/pmd-rs cd pmd-rs cargo run --release -p pmd-cli -- check spec/samples/report.pmd cargo run --release -p pmd-cli -- pdf spec/samples/report.pmd report.pdf cargo run --release -p pmd-cli -- svg spec/samples/report.pmd pages cargo run --release -p pmd-cli -- json spec/samples/report.pmd</p>
+<p>Use compile to convert Markdown to PMD, recalc to update table totals, fill to complete forms and record to save the page layout in the file.</p>
+<p>If a file includes a recorded layout, the viewer displays it as supplied. Run pmd check to recalculate the layout from the source and verify that the two match byte for byte.</p>
+<p>Embed the viewer on your site</p>
+<p>Build the web viewer and serve pmd-view.js, pmd.js and pmd.wasm from the same directory. Add the following HTML to your page and replace invoice.pmd with the path to your document.</p>
+<p>&lt;script type=&quot;module&quot; src=&quot;pmd-view.js&quot;&gt;&lt;/script&gt;</p>
+<p>&lt;pmd-view src=&quot;invoice.pmd&quot;&gt;&lt;/pmd-view&gt;</p>
+<p>The viewer renders each page as an SVG image with a text layer for selection, search and read-aloud tools.</p>
+<p>Add panes=&quot;source pages&quot; to &lt;pmd-view&gt; to show the source and the preview together. Add editable to let readers edit the source.</p>
+<p>How PMD relates to other formats</p>
+<p>PDF Keep the .pmd file for editing and export a PDF to send to a print shop or a reader without a PMD viewer. Markdown PMD uses familiar Markdown syntax for headings, lists and links. The pmd compile command converts existing Markdown files and embeds local images. CSS PMD accepts a defined subset of CSS. The layout engine reports an error for unsupported properties so you know which rules need to change. HTML Use HTML when text should reflow to fit the screen. Use PMD when a reference like “page 3, line 12” needs to point to the same words for every reader. Typst and LaTeX Typst and LaTeX support mathematical typesetting and bibliographies. PMD 0.1 treats mathematical notation such as $x^2$ as plain text.</p>
+  </article>
+  <p class="source-link"><a href="https://portablemarkdown.com" rel="noreferrer">Continue reading at portablemarkdown.com →</a></p>
+  <p class="permalink">Permalink: <a href="https://espipj.github.io/hn-newspaper-site/story/2026-12-13/50859578.html">https://espipj.github.io/hn-newspaper-site/story/2026-12-13/50859578.html</a></p>
+</main>
+<footer>
+  <p><strong>EPUB:</strong> <a href="https://github.com/espipj/hn-newspaper-site/releases/tag/hn-daily-2026-12-13">Download the 2026-12-13 edition from GitHub Releases</a></p>
+  <p><a href="../../index.html">Today</a> · <a href="../../archive/index.html">All editions</a> · <a href="https://github.com/espipj/hn-newspaper">Source</a> · <a href="https://news.ycombinator.com">Hacker News</a></p>
+  <p class="small">Generated 13 Dec 2026, 07:47 UTC. No JavaScript, cookies or tracking.</p>
+</footer>
+</body>
+</html>
