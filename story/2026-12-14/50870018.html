@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>I found re-used images in Alzheimer&#39;s papers · HN Daily</title>
+  <meta name="description" content="While I&#39;m working mostly on a thorough audit of the astrophysics literature, I decided to point my science error discovery engine at another field, and picked Alzheimer&#39;s research. Already wracked by scandal, I thought the odds of…">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://espipj.github.io/hn-newspaper-site/story/2026-12-14/50870018.html">
+  <meta property="og:title" content="I found re-used images in Alzheimer&#39;s papers · HN Daily">
+  <meta property="og:description" content="While I&#39;m working mostly on a thorough audit of the astrophysics literature, I decided to point my science error discovery engine at another field, and picked Alzheimer&#39;s research. Already wracked by scandal, I thought the odds of…">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://espipj.github.io/hn-newspaper-site/story/2026-12-14/50870018.html">
+  <meta property="og:site_name" content="HN Daily">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to article</a>
+<header class="masthead">
+  <p class="eyebrow"><a href="../../index.html">HN Daily</a> / <a href="../../archive/2026-12-14/index.html">Mon 14 Dec 2026</a></p>
+  <h1>I found re-used images in Alzheimer&#39;s papers</h1>
+  <p class="meta">science.caseyhandmer.com · 735 points · 322 comments · by momentmaker</p>
+  <nav aria-label="Story links">
+    <a href="../../archive/2026-12-14/index.html">Edition</a>
+    <a href="../../archive/index.html">Archive</a>
+    <a href="https://github.com/espipj/hn-newspaper-site/releases/tag/hn-daily-2026-12-14">EPUB</a>
+    <a href="https://science.caseyhandmer.com/alzheimers/" rel="noreferrer">Original</a>
+    <a href="https://news.ycombinator.com/item?id=50870018" rel="noreferrer">HN discussion</a>
+  </nav>
+</header>
+<main id="main">
+  <p class="lede">While I&#39;m working mostly on a thorough audit of the astrophysics literature, I decided to point my science error discovery engine at another field, and picked Alzheimer&#39;s research. Already wracked by scandal, I thought the odds of…</p>
+  
+  <article class="article-text">
+    <p>Casey Handmer · Dec 10, 2026</p>
+<p>While I&#39;m working mostly on a thorough audit of the astrophysics literature, I decided to point my science error discovery engine at another field, and picked Alzheimer&#39;s research. Already wracked by scandal, I thought the odds of additional sloppiness and/or fraud would be quite high.</p>
+<p>After burning less than $100 of tokens, I found pretty obvious image recycling in 17 of the top 200 most-cited research groups. Comparing to existing rates of error discovery, corrections, and retractions, ~90% of research errors remain undiscovered.</p>
+<p>Why this matters</p>
+<p>The US is a rich country, and like all rich countries, most people survive into old age, at which point a large fraction develop dementia, a horrific debilitating disease. Alzheimer&#39;s is not a neglected disease - the policy and philanthropy set are dominated by older folks and staggering resources have been allocated for decades, with almost no progress in treatment or prevention. Care for people dying of Alzheimer&#39;s far outstrips the societal cost of their care as children, and public/private paid/unpaid care is already a measurable drag on economic growth. Care for the old is literally dimming the future of the young.</p>
+<p>Alzheimer&#39;s research also has a well-documented record of unreliable work. Over the last twenty years, a string of prominent researchers have had high-profile papers retracted or investigated, several of them over duplicated or manipulated images, including work that underpinned the field&#39;s leading theory and a drug that went to Phase 3. Years of follow-up work, grant money and patients&#39; hopes were built on that record. If a field this important has this problem, the obvious question is how much more of it is sitting in plain sight, and whether a computer can find it.</p>
+<p>Millions of Americans and tens of millions worldwide suffer from this disease. We need progress urgently, and for 30 years, the entire field has focused effort on the amyloid plaque/tau tangle damages brain hypothesis, with almost no progress and plenty of evidence that plaque might be a result of underlying inflammation rather than the cause. Researchers that favored investigating different ideas almost never win grants or jobs and leave the field. A lack of progress in a scientific field is usually diagnostic of memetic capture, and for more than a century scientists have remarked that scientific ideas progress one death at a time. The US pours the resource equivalent of the entire Manhattan project into dementia research every year, for decades, and has so little to show for it. Frankly, I am suspicious.</p>
+<p>So I checked, and stumbled on rather obvious cases almost immediately.</p>
+<p>Finding them cost about $100 in tokens and a few days on one desktop GPU. NIH spends about $124 per second on Alzheimer&#39;s research. This audit cost less than one second of it.</p>
+<p>Standard disclaimer</p>
+<p>We are saying that specific figures in specific published papers contain the same image data as figures in other papers, described as different experiments, specimens, treatments or patients. For each one we name the papers and panels, show them side by side and report how closely the pixels agree, so anyone can check our work against the journals&#39; own files. Those are statements about published documents.</p>
+<p>We are not saying why it happened, who did it, or that any author intended to deceive anyone. Duplicated images can come from mistakes in figure assembly, mislabelled files, shared folders, or a control group used in two studies and not disclosed, as well as from misconduct. Telling these apart takes the original data and lab records, which only the authors, their institutions and the journals have, and it is their job to do so. We are also not saying that the conclusions of these papers are wrong. Some may stand on other evidence.</p>
+<p>When we discuss fraud in Alzheimer&#39;s research, we mean the cases where misconduct has been formally found or is the subject of public investigation, and the incentives that make such cases possible. We are not placing the authors named in our findings in that group.</p>
+<p>Eight scandals and counting</p>
+<p>In the last twenty years, at least eight prominent Alzheimer&#39;s researchers have had their work retracted, investigated or formally found wanting:</p>
+<p>Sylvain Lesné. His Aβ56 Nature paper was retracted in 2024, and he resigned from Minnesota in 2025 after a university investigation. There is no public misconduct finding.</p>
+<p>Eliezer Masliah. The former director of neuroscience (!) at the National Institute on Aging (!!). 132 of his papers have been questioned, NIH found misconduct in two, and 32 have been retracted so far.</p>
+<p>Hoau-Yan Wang. His work was the science behind Cassava Sciences&#39; simufilam. He was indicted for grant fraud in 2024; the Justice Department later dropped the case. Simufilam failed Phase 3.</p>
+<p>Berislav Zlokovic. 35 papers have been alleged, a $30 million stroke trial was paused, and he is on leave. The case is unresolved.</p>
+<p>Domenico Praticò. Four retractions.</p>
+<p>Marc Tessier-Lavigne. He resigned as Stanford&#39;s president. The panel found no fraud by him, but a failure to correct the record, and his 2009 Nature paper on APP was retracted.</p>
+<p>Ryousuke Fujita. 74 fabricated or falsified panels, per the Office of Research Integrity.</p>
+<p>Jun Tan&#39;s group. A misconduct finding at USF in 2025.</p>
+<p>Almost every one of those cases started the same way: someone with sharp eyes and a lot of spare time spotted the same picture in two places. AI tools make this process approximately 10,000x cheaper and faster.</p>
+<p>The field in numbers</p>
+<p>The Alzheimer&#39;s literature is about 260,000 PubMed records, and its retraction rate is about twice PubMed&#39;s overall rate. Counts are from free sources (PubMed, OpenAlex, Retraction Watch) as of 1 December 2026. No paper in this section has been accused of anything; these are estimates for the field.</p>
+<p>MeasureCount</p>
+<p>PubMed records on Alzheimer&#39;s260,047</p>
+<p>Research articles (not reviews)191,067</p>
+<p>Mouse studies32,727</p>
+<p>Published in 2025 alone20,346</p>
+<p>Reviews59,071</p>
+<p>Clinical trials5,808</p>
+<p>Output roughly doubles each decade: 7,017 records in 2010, 13,879 in 2020.</p>
+<p>Coverage</p>
+<p>MeasurePapersShare</p>
+<p>Full text in PubMed Central114,38944%</p>
+<p>Free full text anywhere (PubMed filter)132,05051%</p>
+<p>Articles cited 100+ times that are open access (OpenAlex)15,450 of 28,25355%</p>
+<p>PubMed Central&#39;s open-access figures can be downloaded free in bulk, which is what we needed.</p>
+<p>Existing retractions</p>
+<p>421 papers are retracted (0.16% of records; PubMed overall is 0.087%), 25 carry expressions of concern, and the median time from publication to retraction is 2.2 years. Retractions of papers with &quot;Alzheimer&quot; in the title rose sharply after 2020; the 2023 peak is mostly the Hindawi paper-mill clean-up.</p>
+<p>Reason given in the retraction noticeRetractions</p>
+<p>Any misconduct-type reason (fabrication, falsification, manipulation, paper mill, fake review, plagiarism)69</p>
+<p>Image problems (duplication, manipulation, concerns)59</p>
+<p>Compromised or fake peer review59</p>
+<p>Paper mill46</p>
+<p>Honest error only14</p>
+<p>Reasons overlap, so the rows do not add up to the 184 title-matched retractions. By country of the authors: China 72, United States 25, India 16, Japan 13.</p>
+<p>What is probably still out there</p>
+<p>ProblemEstimateHow it is estimated</p>
+<p>Papers with duplicated images2,900–4,3003.8% of biomedical papers in Bik, Casadevall &amp; Fang&#39;s 2016 screen of 20,621 papers, applied to the 40–60% of Alzheimer&#39;s research articles assumed to carry gel, blot or microscopy images</p>
+<p>Papers with altered images700–1,100About 1% in the same screen (duplication with alteration)</p>
+<p>Of those, already retracted60–140Image-reason retractions, title-matched and scaled to PubMed&#39;s 421, so roughly 80–95% undiscovered</p>
+<p>Paper-mill products, post-20152–15%The high end is Sabel et al.&#39;s red-flag tool (11.5% false-alarm rate, disputed); 46 Alzheimer&#39;s paper-mill retractions so far</p>
+<p>Papers with at least one error (not fraud)likely mostA blind full-text read in October found a confirmed problem in 55% of 20 random Alzheimer&#39;s papers (wide range, 34–74%)</p>
+<p>The image estimate rests on one measured rate from another field and one assumption about how many Alzheimer&#39;s papers carry images. The screen below is the direct test.</p>
+<p>How we looked</p>
+<p>Reading single papers does not easily catch image manipulation. In October a general model found image problems in only 1 of 46 retracted papers. GPU image detectors found a repeated panel in 59% of random papers and 60% of image-retracted ones, because honest papers are full of legitimate repeats (zooms, shared controls, channel splits). A skeptical review of each hit flagged 3 of 25 image-retracted papers and about 4% of random ones. So we looked for what one paper cannot show: the same image in two different papers.</p>
+<p>We ranked Alzheimer&#39;s researchers by their citations as last or corresponding author on wet-lab papers and took the top 200. For each, we pulled every paper they co-authored, in any author position, from 1995 to 2025, and mapped those papers to PubMed Central. Then we downloaded every open-access figure file at the resolution the journal supplied: the original images, not the PDF.</p>
+<p>That is about 28,000 papers in PMC, of which about 14,700 have figure files, holding about 86,000 figure images. A GPU matched every image region against every other image region from the same researcher, looking for the same pixels in two different papers, allowing for cropping, rescaling, rotation, mirroring, recolouring and contrast inversion. That threw up 1,306 candidate pairs, plus 310 more from a second pass that added contrast-inverted copies of every image and fixed two filters that had been throwing away real matches, and each one was checked by eye against the original files and both papers&#39; captions. Most are innocent: brain atlas templates, cartoons, figures reproduced in a review with credit, publishers&#39; correction notices. Every pair reported below was then aligned and its pixel correlation measured. The second pass found no new cases.</p>
+<p>We hid three researchers in the list as a recall test, with 42 retracted or flagged papers between them. The test told us nothing. Every one of those 42 papers is in PubMed Central, but PMC&#39;s open-access store holds only their text: retracted papers lose their figure files, and many NIH author manuscripts never had them. Overall, only about half of these researchers&#39; PMC papers come with figure files at all.</p>
+<p>A clean result here means &quot;nothing obvious found in the figures we could get&quot;, not &quot;clean&quot;.</p>
+<p>We also ran every other check we could automate over the 19,141 of these papers with full text in PMC: reported statistics recomputed from their test values, impossible means on whole-number scales like the MMSE, baseline tables too similar for randomised groups, text recycled between papers, tortured phrases and other paper-mill fingerprints, leftover chatbot text, and hidden instructions to AI reviewers. None of it found anything worse than ordinary error. Of 206 papers with tables we could test for impossible means, 8 failed: 5 were our parser misreading the table, 2 are single cells that look like typing slips, and 1 is a table whose own counts don&#39;t match its group sizes. None affects a conclusion. Of 26 pairs of papers sharing at least 30% of their text, 15 are reviews reusing the same authors&#39; earlier reviews and 6 are one paper in two records. One pair of research papers reports the same results twice without citing the other: two of Walter Lukiw&#39;s papers on aluminium in the same 511 brain samples. A second match, two Virus Evolution papers on the same HHV-6 genomes, is a 2019 paper retracted for data errors and its corrected re-analysis. Our automated check flagged 66 papers where a result reported as significant seemed to recompute as not significant. On inspection, 17 were the check misreading the paper, and 46 are small slips, such as a p-value rounded to the wrong side of 0.05, that no conclusion depends on. In three, a stated conclusion rests…</p>
+  </article>
+  <p class="source-link"><a href="https://science.caseyhandmer.com/alzheimers/" rel="noreferrer">Continue reading at science.caseyhandmer.com →</a></p>
+  <p class="permalink">Permalink: <a href="https://espipj.github.io/hn-newspaper-site/story/2026-12-14/50870018.html">https://espipj.github.io/hn-newspaper-site/story/2026-12-14/50870018.html</a></p>
+</main>
+<footer>
+  <p><strong>EPUB:</strong> <a href="https://github.com/espipj/hn-newspaper-site/releases/tag/hn-daily-2026-12-14">Download the 2026-12-14 edition from GitHub Releases</a></p>
+  <p><a href="../../index.html">Today</a> · <a href="../../archive/index.html">All editions</a> · <a href="https://github.com/espipj/hn-newspaper">Source</a> · <a href="https://news.ycombinator.com">Hacker News</a></p>
+  <p class="small">Generated 14 Dec 2026, 08:22 UTC. No JavaScript, cookies or tracking.</p>
+</footer>
+</body>
+</html>

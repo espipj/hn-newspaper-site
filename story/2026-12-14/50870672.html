@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The extended Riemann hypothesis · HN Daily</title>
+  <meta name="description" content="Verification of OpenAI’s Lean proofs of 12 December 2026">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://espipj.github.io/hn-newspaper-site/story/2026-12-14/50870672.html">
+  <meta property="og:title" content="The extended Riemann hypothesis · HN Daily">
+  <meta property="og:description" content="Verification of OpenAI’s Lean proofs of 12 December 2026">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://espipj.github.io/hn-newspaper-site/story/2026-12-14/50870672.html">
+  <meta property="og:site_name" content="HN Daily">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to article</a>
+<header class="masthead">
+  <p class="eyebrow"><a href="../../index.html">HN Daily</a> / <a href="../../archive/2026-12-14/index.html">Mon 14 Dec 2026</a></p>
+  <h1>The extended Riemann hypothesis</h1>
+  <p class="meta">math.mit.edu · 478 points · 289 comments · by pelican0</p>
+  <nav aria-label="Story links">
+    <a href="../../archive/2026-12-14/index.html">Edition</a>
+    <a href="../../archive/index.html">Archive</a>
+    <a href="https://github.com/espipj/hn-newspaper-site/releases/tag/hn-daily-2026-12-14">EPUB</a>
+    <a href="https://math.mit.edu/~drew/erh/" rel="noreferrer">Original</a>
+    <a href="https://news.ycombinator.com/item?id=50870672" rel="noreferrer">HN discussion</a>
+  </nav>
+</header>
+<main id="main">
+  <p class="lede">Verification of OpenAI’s Lean proofs of 12 December 2026</p>
+  
+  <article class="article-text">
+    <p>Verification of OpenAI’s Lean proofs of 12 December 2026</p>
+<p>openai/math family 384: ERH for Dedekind zeta functions, RH, GRH for primitive Dirichlet characters, Hecke and Artin L-functions</p>
+<p>Andrew Sutherland (MIT), checks run with Claude Code. Page last updated 2026-12-12 21:00 UTC. All checks have finished.</p>
+<p>Source: openai/math at commit 0a7d702ba75d, Lean v4.34.1, Mathlib d13f23b7. The solution modules for these challenges and everything they import from the repository come to 1,081 modules and 199,784 lines of Lean, on top of Mathlib and nothing else. Scope document docs/384.md. The checks ran on a 192-core AWS machine (AMD EPYC 9R45). Every step that runs code from the proof runs in a sandbox without network access. The statements checked are those in OpenAI’s challenge files; whether they say what the papers claim is a separate question, not settled by these checks.</p>
+<p>Current state: all pass. Timeline of the run; machine and versions; hashes of our scripts and tools.</p>
+<p>ChallengeResultChecks</p>
+<p>ExtendedRiemannHypothesisevery check passes</p>
+<p>HeckeArtinevery check passes</p>
+<p>The per-module replays below cover 2,008 modules: the 1,081 modules of this proof and 927 further modules of the abc proof, which was built in the same directory on the same machine.</p>
+<p>The whole build</p>
+<p>CheckResultDetails</p>
+<p>Sandboxed build of the solution modules (no network; Lean v4.34.1)pass210 s; 0 errors, 0 panics; source tree unchanged afterwards. build.log</p>
+<p>OpenAI’s challenge files compiled by us against a separate, pristine Mathlibpass5 sorry warnings, 0 errors. challenge-files.sha256</p>
+<p>The proof’s Mathlib and its dependencies are byte-identical to the pristine copypass8 SAME package directories. mathlib-identity.txt</p>
+<p>Source scan of the modules builtinformation2008 modules; counts of axiom, sorry, native_decide, run_cmd and the like in scan.txt; modules.txt</p>
+<p>#print axioms for every theorempass5 of 5 theorems depend on exactly propext, Classical.choice, Quot.sound. axioms.log</p>
+<p>Lean kernel replay of every module (leanchecker, Lean v4.34.1)pass2008 of 2008 modules accepted, 0 failed; 192 s. replay-results.txt</p>
+<p>lean4lean replay of every module (built with Lean v4.34.1)pass2008 of 2008 modules accepted, 0 failed; 410 s. l4l-results.txt</p>
+<p>ExtendedRiemannHypothesis</p>
+<p>Challenge file ComparatorChallenges/ExtendedRiemannHypothesis.lean (statements, by OpenAI); solution module OAI.NumberTheory.ExtendedRiemannHypothesis.FormalConjectures, which with its imports from the repository is 1,081 modules and 199,784 lines. The statements, as written in the challenge file (they use the definitions made earlier in that file; full file as checked):</p>
+<p>OAI.NumberTheory.ExtendedRiemannHypothesis.riemannHypothesis</p>
+<p>/-- The **Riemann Hypothesis**: all non-trivial zeros of the Riemann zeta function have real part $\frac{1}{2}$. That is, if $\zeta(s) = 0$, $s \neq 1$, and $s$ is not a trivial zero $-2(n+1)$ for some $n \in \mathbb{N}$, then $\operatorname{Re}(s) = \frac{1}{2}$.</p>
+<p>This is the official Millennium Prize Problem as posed by the [Clay Mathematics Institute](https://www.claymath.org/wp-content/uploads/2022/05/riemann.pdf).</p>
+<p>This uses the `RiemannHypothesis` type from Mathlib, which is defined as `∀ (s : ℂ), riemannZeta s = 0 → (¬∃ n : ℕ, s = -2 * (n + 1)) → s ≠ 1 → s.re = 1 / 2`. -/ theorem riemannHypothesis : RiemannHypothesis</p>
+<p>OAI.NumberTheory.GRH.generalized_riemann_hypothesis</p>
+<p>/-- The **Generalized Riemann Hypothesis** asserts that all the non-trivial zeros of the Dirichlet $L$-function $L(\chi, s)$ of a primitive Dirichlet character $\chi$ have real part $\frac{1}{2}$. -/ theorem generalized_riemann_hypothesis (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q) (hχ : χ.IsPrimitive) (s : ℂ) (hs : χ.LFunction s = 0) (hs_nontrivial : s ∉ Int.cast &#39;&#39; trivialZeros χ) : s.re = 1 / 2</p>
+<p>OAI.NumberTheory.ERH.extended_riemann_hypothesis</p>
+<p>/-- The **Extended Riemann Hypothesis**: for every number field $K$, all zeros of the Dedekind zeta function $\zeta_K$ in the critical strip $0 &lt; \operatorname{Re} s &lt; 1$ have real part $\frac{1}{2}$. -/ theorem extended_riemann_hypothesis (K : Type*) [Field K] [NumberField K] : ExtendedRiemannHypothesis K</p>
+<p>The whole challenge file, with the definitions the statements use (116 lines)</p>
+<p>module</p>
+<p>public import Mathlib</p>
+<p>/-! # Riemann Hypothesis and its generalizations</p>
+<p>The Riemann Hypothesis asserts that all non-trivial zeros of the Riemann zeta function $\zeta(s)$ have real part $\frac{1}{2}$. The trivial zeros are the negative even integers $-2, -4, -6, \ldots$. The hypothesis is one of the seven Millennium Prize Problems posed by the Clay Mathematics Institute.</p>
+<p>The Generalized Riemann Hypothesis extends this to Dirichlet $L$-functions of primitive Dirichlet characters. The Extended Riemann Hypothesis extends it to Dedekind zeta functions of number fields.</p>
+<p>*References:* - [The Clay Institute](https://www.claymath.org/wp-content/uploads/2022/05/riemann.pdf) - [Wikipedia: Riemann hypothesis](https://en.wikipedia.org/wiki/Riemann_hypothesis) - [Wikipedia: Generalized Riemann hypothesis](https://en.wikipedia.org/wiki/Generalized_Riemann_hypothesis) - [Wikipedia: Dedekind zeta function](https://en.wikipedia.org/wiki/Dedekind_zeta_function) - J. Neukirch, *Algebraic Number Theory*, Springer (Grundlehren 322), 1999, Chapter VII, §5. - D. A. Marcus, *Number Fields*, Springer (GTM 81), 1977, Chapter VII. -/</p>
+<p>@[expose] public section</p>
+<p>namespace OAI.NumberTheory</p>
+<p>namespace ExtendedRiemannHypothesis</p>
+<p>/-- The **Riemann Hypothesis**: all non-trivial zeros of the Riemann zeta function have real part $\frac{1}{2}$. That is, if $\zeta(s) = 0$, $s \neq 1$, and $s$ is not a trivial zero $-2(n+1)$ for some $n \in \mathbb{N}$, then $\operatorname{Re}(s) = \frac{1}{2}$.</p>
+<p>This is the official Millennium Prize Problem as posed by the [Clay Mathematics Institute](https://www.claymath.org/wp-content/uploads/2022/05/riemann.pdf).</p>
+<p>This uses the `RiemannHypothesis` type from Mathlib, which is defined as `∀ (s : ℂ), riemannZeta s = 0 → (¬∃ n : ℕ, s = -2 * (n + 1)) → s ≠ 1 → s.re = 1 / 2`. -/ theorem riemannHypothesis : RiemannHypothesis := by sorry</p>
+<p>end ExtendedRiemannHypothesis</p>
+<p>namespace GRH</p>
+<p>open scoped Classical</p>
+<p>/-- Let $\chi$ be a Dirichlet character, `trivialZeros` is the set of trivial zeros of the Dirichlet $L$-function of $\chi$ which is always a set of non-positive integers. - $\chi = 1$ then the Dirichlet $L$-function is the Riemann zeta function, having trivial zeroes at all negative even integers (exclude $0$). - $\chi$ is odd, then the trivial zeroes are the negative odd integers. - $\chi \neq 1$ is even, then the trivial zeroes are the non-positive even integers. -/ def trivialZeros {q : ℕ} (χ : DirichletCharacter ℂ q) : Set ℤ := if q = 1 then {-2 * (n + 1) | (n : ℕ) } else if χ.Odd then { -2 * n - 1 | (n : ℕ) } else { - 2 * n | (n : ℕ) }</p>
+<p>/-- The **Generalized Riemann Hypothesis** asserts that all the non-trivial zeros of the Dirichlet $L$-function $L(\chi, s)$ of a primitive Dirichlet character $\chi$ have real part $\frac{1}{2}$. -/ theorem generalized_riemann_hypothesis (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q) (hχ : χ.IsPrimitive) (s : ℂ) (hs : χ.LFunction s = 0) (hs_nontrivial : s ∉ Int.cast &#39;&#39; trivialZeros χ) : s.re = 1 / 2 := by sorry</p>
+<p>end GRH</p>
+<p>namespace ERH</p>
+<p>/-- `Z` is a Dedekind zeta function of the number field `K`: it is holomorphic away from $s = 1$ and agrees with the Dedekind zeta series of `K` on $\operatorname{Re} s &gt; 1$, where that series converges. Such a `Z` is uniquely determined on $\mathbb{C} \setminus \{1\}$.</p>
+<p>Mathlib&#39;s `NumberField.dedekindZeta` is only the Dirichlet series. Outside $\operatorname{Re} s &gt; 1$ it takes the junk value $0$, so we quantify over continuations instead. -/ def IsDedekindZeta (K : Type*) [Field K] [NumberField K] (Z : ℂ → ℂ) : Prop := DifferentiableOn ℂ Z {1}ᶜ ∧ ∀ s : ℂ, 1 &lt; s.re → Z s = NumberField.dedekindZeta K s</p>
+<p>/-- The **Extended Riemann Hypothesis** for a number field $K$: every zero of (the analytic continuation of) the Dedekind zeta function $\zeta_K$ in the critical strip $0 &lt; \operatorname{Re} s &lt; 1$ has real part $\frac{1}{2}$. -/ def ExtendedRiemannHypothesis (K : Type*) [Field K] [NumberField K] : Prop := ∀ Z : ℂ → ℂ, IsDedekindZeta K Z → ∀ s : ℂ, 0 &lt; s.re → s.re &lt; 1 → Z s = 0 → s.re = 1 / 2</p>
+<p>/-- The **Extended Riemann Hypothesis**: for every number field $K$, all zeros of the Dedekind zeta function $\zeta_K$ in the critical strip $0 &lt; \operatorname{Re} s &lt; 1$ have real part $\frac{1}{2}$. -/ theorem extended_riemann_hypothesis (K : Type*) [Field K] [NumberField K] : ExtendedRiemannHypothesis K := by sorry</p>
+<p>end ERH</p>
+<p>end OAI.NumberTheory</p>
+<p>CheckResultDetails</p>
+<p>con-leche --olean --compare: challenge read through the pristine Mathlib onlypass762,016 challenge declarations, 3 theorems justified by the solution (820,536 solution declarations). ExtendedRiemannHypothesis.olean-compare.log</p>
+<p>Exports (lean4export v4.34.0) of the challenge and the solutionavailableExtendedRiemannHypothesis.challenge.ndjson.zst (418 MB uncompressed, sha256 of the uncompressed file 7e141a1019e1cc4b7795ef6fbacc72fc7f8e048656f8b524d2d2bab7c3bf37a1); ExtendedRiemannHypothesis.solution.ndjson.zst (1,409 MB uncompressed, sha256 of the uncompressed file 496f3f5c8d6c1e6eabbbbdccc66b1eeece90d519477a00db25fe74515adb46ea). Targets: ExtendedRiemannHypothesis.targets.txt</p>
+<p>con-leche --compare on the two exportspassexit 0, 11 s. ExtendedRiemannHypothesis.con-leche-compare.log</p>
+<p>con-ron --compare on the two exportspassexit 0, 14 s. ExtendedRiemannHypothesis.con-ron-compare.log</p>
+<p>con-leche (bundled with Lean v4.36.0) on the solution exportpassexit 0, 35 s. ExtendedRiemannHypothesis.con-leche.log</p>
+<p>con-ron (bundled) on the solution exportpassexit 0, 1 min 45 s. ExtendedRiemannHypothesis.con-ron.log</p>
+<p>nanoda (bundled) on the solution export. OpenAI’s configuration for this challenge sets &quot;enable_nanoda&quot;: false; we run it regardlesspassexit 0, 26 s. ExtendedRiemannHypothesis.nanoda.log</p>
+<p>Lean default kernel (v4.36.0 leanchecker --from-export)passexit 0, 4 min 31 s. ExtendedRiemannHypothesis.lean-default.log</p>
+<p>Lean paranoid kernel (leanchecker-paranoid)passexit 0, 5 min 22 s. ExtendedRiemannHypothesis.lean-paranoid.log</p>
+<p>lean4lean bundled with v4.36.0 on the exportcannot runthis lean4lean cannot read exports of Lean v4.34 (“unknown constant”); the per-module lean4lean replay above is the lean4lean check. ExtendedRiemannHypothesis.lean4lean.log</p>
+<p>lake comparator (Lean v4.36.0) on the exports, with Lean paranoid, nanoda, con-leche and con-ron as external kernels, then Lean’s default kernelpass“Your solution is okay!” exit 0, 13 min 11 s. ExtendedRiemannHypothesis.judge.log ExtendedRiemannHypothesis.comparator.json</p>
+<p>HeckeArtin</p>
+<p>Challenge file ComparatorChallenges/HeckeArtin.lean (statements, by OpenAI); solution module OAI.NumberTheory.ExtendedRiemannHypothesis.Main, which with its imports from the repository is 1,080 modules and 199,518 lines. The statements, as written in the challenge file (they use the definitions made earlier in that file; full file as checked):</p>
+<p>OAI.NumberTheory.ExtendedRiemannHypothesis.exists_heckeLFunction</p>
+<p>/-- After omitting any finite set of Euler factors, a finite-order Hecke L-function is holomorphic in the open critical strip and its zeros there lie on the critical line. -/ theorem exists_heckeLFunction : ∀ (K : Type) [Field K] [NumberField K] (χ : HeckeCharacter K), ∃ D, HasHeckeEulerFactors χ D ∧ ∀ S, ∃ L, IsLFunction D S L ∧ (∀ s : ℂ, 0 &lt; s.re → s.re &lt; 1 → AnalyticAt ℂ L s) ∧ RegularOffCriticalLine L</p>
+<p>OAI.NumberTheory.ExtendedRiemannHypothesis.exists_artinLFunction</p>
+<p>/-- After omitting any finite set of Euler factors, the zeros and poles of an Artin L-function in the open critical strip lie on the critical line. -/ theorem exists_artinLFunction : ∀ (K F : Type) [Field K] [Field F] [NumberField K] [NumberField F] [Algebra K F] [IsGalois K F] (V : Type) [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V] (ρ : Representation ℂ Gal(F/K) V), ∃ D,…</p>
+  </article>
+  <p class="source-link"><a href="https://math.mit.edu/~drew/erh/" rel="noreferrer">Continue reading at math.mit.edu →</a></p>
+  <p class="permalink">Permalink: <a href="https://espipj.github.io/hn-newspaper-site/story/2026-12-14/50870672.html">https://espipj.github.io/hn-newspaper-site/story/2026-12-14/50870672.html</a></p>
+</main>
+<footer>
+  <p><strong>EPUB:</strong> <a href="https://github.com/espipj/hn-newspaper-site/releases/tag/hn-daily-2026-12-14">Download the 2026-12-14 edition from GitHub Releases</a></p>
+  <p><a href="../../index.html">Today</a> · <a href="../../archive/index.html">All editions</a> · <a href="https://github.com/espipj/hn-newspaper">Source</a> · <a href="https://news.ycombinator.com">Hacker News</a></p>
+  <p class="small">Generated 14 Dec 2026, 08:22 UTC. No JavaScript, cookies or tracking.</p>
+</footer>
+</body>
+</html>
