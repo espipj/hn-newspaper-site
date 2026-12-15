@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HashiCorp HCP Terraform is still down after the weekend · HN Daily</title>
+  <meta name="description" content="Latest service status for HashiCorp Services">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://espipj.github.io/hn-newspaper-site/story/2026-12-15/50889233.html">
+  <meta property="og:title" content="HashiCorp HCP Terraform is still down after the weekend · HN Daily">
+  <meta property="og:description" content="Latest service status for HashiCorp Services">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://espipj.github.io/hn-newspaper-site/story/2026-12-15/50889233.html">
+  <meta property="og:site_name" content="HN Daily">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to article</a>
+<header class="masthead">
+  <p class="eyebrow"><a href="../../index.html">HN Daily</a> / <a href="../../archive/2026-12-15/index.html">Tue 15 Dec 2026</a></p>
+  <h1>HashiCorp HCP Terraform is still down after the weekend</h1>
+  <p class="meta">status.hashicorp.com · 673 points · 418 comments · by Atreiden</p>
+  <nav aria-label="Story links">
+    <a href="../../archive/2026-12-15/index.html">Edition</a>
+    <a href="../../archive/index.html">Archive</a>
+    <a href="https://github.com/espipj/hn-newspaper-site/releases/tag/hn-daily-2026-12-15">EPUB</a>
+    <a href="https://status.hashicorp.com" rel="noreferrer">Original</a>
+    <a href="https://news.ycombinator.com/item?id=50889233" rel="noreferrer">HN discussion</a>
+  </nav>
+</header>
+<main id="main">
+  <p class="lede">Latest service status for HashiCorp Services</p>
+  
+  <article class="article-text">
+    <p>We are providing an update on the HCP Terraform environment (previously known as Terraform Cloud, Terraform SaaS).</p>
+<p>We have fully restored service of HCP Terraform and customers can resume operations.</p>
+<p>Required Customer Actions: To support a controlled resumption of operations following the service suspension, we have turned off auto-apply on all runs and workspaces. This will allow customers to resume operations at their discretion.</p>
+<p>Upon restoration customers will need to log into HCP Terraform and re-enable auto approve at their discretion.</p>
+<p>For your investigation purposes, we extended audit logging retention for Standard or Premium Tier customers to include logging data dating back to, and including, November 26th, 2026. Extended retention will expire on December 28th, 2026 and we will resume the normal 14 day retention period at that time. Standard or Premium Tier customers can access their audit trails via the Audit trails API.</p>
+<p>If you need assistance, please contact customer support at https://www.ibm.com/mysupport/s/?language=en_US.</p>
+<p>What Have We Done We initiated an investigation under our established incident response process and subsequently validated certain security hardening actions and system integrity. We conducted security hardening and resilience improvements based on investigation findings to date.</p>
+<p>We have taken a number of proactive security hardening measures within the HCP Terraform environment.</p>
+<p>Rotation within the HCP Terraform environment of all cloud access credentials; internal service-to-service credentials; source control related credentials; and internal cryptography keys.</p>
+<p>Updates to network segmentation between HCP Terraform services; service access policies; and service trust policies.</p>
+<p>Rebuilt the hosting infrastructure and deployment infrastructure for HCP Terraform.</p>
+<p>We have removed all bots from the HashiCorp GitHub organization.</p>
+<p>What Have We Verified Our investigation and validation activities have produced the following findings:</p>
+<p>Signing Keys: Our investigation into the exposure of the signing keys is complete and did not identify evidence that the keys were compromised or exfiltrated.</p>
+<p>Release-signing activity: Our review of recorded release-signing activity from December 4, 2026, through December 12, 2026, identified no unauthorized successful release-signing activity.</p>
+<p>Repository integrity: We completed our review of identified public and private repository commits and merges affecting main and release branches, together with associated GitHub Actions and workflow logs. Based on this review, there was no evidence that any published release was compromised.</p>
+<p>Software releases: We completed integrity verification of the HashiCorp published Vault, Terraform, Packer, Boundary, Consul, Nomad, Vagrant, Terraform Providers, Vault Credential Engines/Plugins, Container images, and distribution package releases have been verified as authentic. Third-party, community, and partner providers that are not maintained or released by HashiCorp do not participate in our CI or signing processes and are considered out-of-scope.</p>
+<p>Official release channels: We assessed the following official release channels for software integrity and did not identify evidence of any tampering:</p>
+<p>https://releases.hashicorp.com/</p>
+<p>https://www.ibm.com/software/passportadvantage/pao_download_software.html</p>
+<p>https://github.com/hashicorp/terraform/releases</p>
+<p>https://registry.terraform.io/browse/providers?tier=official</p>
+<p>https://registry.terraform.io/namespaces/hashicorp</p>
+<p>https://hub.docker.com/u/hashicorp/</p>
+<p>https://helm.releases.hashicorp.com/</p>
+<p>https://images.releases.hashicorp.com/</p>
+<p>https://github.com/hashicorp/homebrew-tap</p>
+<p>https://rpm.releases.hashicorp.com/</p>
+<p>https://apt.releases.hashicorp.com/</p>
+<p>https://gallery.ecr.aws/hashicorp</p>
+<p>https://catalog.redhat.com/software/containers/search?p=1&amp;vendor_name=HashiCorp</p>
+<p>https://rubygems.org/profiles/hashicorp-engserv</p>
+<p>https://rubygems.org/profiles/hashicorp-vagrant</p>
+<p>https://www.nuget.org/profiles/hashicorp</p>
+<p>We recognize the importance of the security and integrity of HashiCorp products and the trust our customers and community place in us.</p>
+  </article>
+  <p class="source-link"><a href="https://status.hashicorp.com" rel="noreferrer">Continue reading at status.hashicorp.com →</a></p>
+  <p class="permalink">Permalink: <a href="https://espipj.github.io/hn-newspaper-site/story/2026-12-15/50889233.html">https://espipj.github.io/hn-newspaper-site/story/2026-12-15/50889233.html</a></p>
+</main>
+<footer>
+  <p><strong>EPUB:</strong> <a href="https://github.com/espipj/hn-newspaper-site/releases/tag/hn-daily-2026-12-15">Download the 2026-12-15 edition from GitHub Releases</a></p>
+  <p><a href="../../index.html">Today</a> · <a href="../../archive/index.html">All editions</a> · <a href="https://github.com/espipj/hn-newspaper">Source</a> · <a href="https://news.ycombinator.com">Hacker News</a></p>
+  <p class="small">Generated 15 Dec 2026, 14:29 UTC. No JavaScript, cookies or tracking.</p>
+</footer>
+</body>
+</html>
