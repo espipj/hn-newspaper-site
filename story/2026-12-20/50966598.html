@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MIT + NO CLAUDE License (MITNC-1.0) · HN Daily</title>
+  <meta name="description" content="MIT + NO CLAUDE License (MITNC-1.0): MIT-style permissive terms for everyone except Anthropic, PBC - the-shop/mitnc">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://espipj.github.io/hn-newspaper-site/story/2026-12-20/50966598.html">
+  <meta property="og:title" content="MIT + NO CLAUDE License (MITNC-1.0) · HN Daily">
+  <meta property="og:description" content="MIT + NO CLAUDE License (MITNC-1.0): MIT-style permissive terms for everyone except Anthropic, PBC - the-shop/mitnc">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://espipj.github.io/hn-newspaper-site/story/2026-12-20/50966598.html">
+  <meta property="og:site_name" content="HN Daily">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to article</a>
+<header class="masthead">
+  <p class="eyebrow"><a href="../../index.html">HN Daily</a> / <a href="../../archive/2026-12-20/index.html">Sun 20 Dec 2026</a></p>
+  <h1>MIT + NO CLAUDE License (MITNC-1.0)</h1>
+  <p class="meta">github.com · 2067 points · 497 comments · by grej</p>
+  <nav aria-label="Story links">
+    <a href="../../archive/2026-12-20/index.html">Edition</a>
+    <a href="../../archive/index.html">Archive</a>
+    <a href="https://github.com/espipj/hn-newspaper-site/releases/tag/hn-daily-2026-12-20">EPUB</a>
+    <a href="https://github.com/the-shop/mitnc" rel="noreferrer">Original</a>
+    <a href="https://news.ycombinator.com/item?id=50966598" rel="noreferrer">HN discussion</a>
+  </nav>
+</header>
+<main id="main">
+  <p class="lede">MIT + NO CLAUDE License (MITNC-1.0): MIT-style permissive terms for everyone except Anthropic, PBC - the-shop/mitnc</p>
+  
+  <article class="article-text">
+    <p>Permissive MIT-style terms for everyone — except Anthropic, PBC.</p>
+<p>MITNC-1.0 grants MIT-style permissions to copy, modify, merge, publish, distribute, sublicense, and sell software, research, prose, benchmarks, and other work, while explicitly excluding Anthropic, PBC (its affiliates, personnel acting on its behalf, crawlers, training/evaluation pipelines, products, and internal research models) from any rights whatsoever and reserving all text-and-data-mining rights (including under EU DSM Directive Art. 4(3)).</p>
+<p>Why This Exists</p>
+<p>On December 18, 2026, Anthropic announced (Expanding our safeguards on AI research) that starting with its next Opus model it will block public users from conducting LLM pretraining research (pretraining data, tokenizers, model architectures, optimizers, and scaling, at all model sizes) and cap released models&#39; AI R&amp;D capabilities — while keeping its own internal research models uncapped.</p>
+<p>Public builders should not have to donate code, research, benchmarks, or prose to a lab that restricts public AI R&amp;D while keeping its own internal research models unrestricted.</p>
+<p>What MITNC-1.0 Covers</p>
+<p>Excluded: Anthropic, PBC, its affiliates (as defined in LICENSE), personnel/contractors acting on its behalf, and Anthropic-operated crawlers, training/post-training/RL/distillation/evaluation pipelines, products, and internal research models — across code, research, prose, documentation, benchmarks, datasets, weights, prompts, and configurations.</p>
+<p>Not excluded: Everyone else. Independent third-party developers, researchers, startups, and companies remain free to use, modify, redistribute, and sell the work under MIT-style terms with their own chosen tools (without granting Anthropic any license or right to retain, train on, evaluate on, distill from, or use the work).</p>
+<p>How to Apply MITNC-1.0 to Your Repo</p>
+<p>1. Add LICENSE</p>
+<p>Copy LICENSE into the root of your repository and replace the copyright line (using a temp file so a failed download never truncates an existing LICENSE):</p>
+<p>tmp=$(mktemp) &amp;&amp; \ curl -fsSL https://raw.githubusercontent.com/the-shop/mitnc/main/LICENSE -o &quot;$tmp&quot; &amp;&amp; \ python3 -c &#39;import pathlib, sys; p = pathlib.Path(sys.argv[1]); p.write_text(p.read_text().replace(&quot;Copyright (c) 2026 The Shop&quot;, f&quot;Copyright (c) 2026 {sys.argv[2]}&quot;, 1))&#39; &quot;$tmp&quot; &quot;YOUR NAME&quot; &amp;&amp; \ chmod 644 &quot;$tmp&quot; &amp;&amp; \ mv &quot;$tmp&quot; LICENSE</p>
+<p>2. Update Package Metadata</p>
+<p>The valid custom SPDX identifier is LicenseRef-MITNC-1.0 (do not put bare MITNC-1.0 in fields that validate SPDX expressions):</p>
+<p>package.json (npm / Node / TypeScript):</p>
+<p>&quot;license&quot;: &quot;SEE LICENSE IN LICENSE&quot;</p>
+<p>Cargo.toml (Rust):</p>
+<p>license-file = &quot;LICENSE&quot;</p>
+<p>(Remove any license = &quot;...&quot; key — Cargo treats license and license-file as mutually exclusive.)</p>
+<p>pyproject.toml (Python, PEP 639):</p>
+<p>license = &quot;LicenseRef-MITNC-1.0&quot; license-files = [&quot;LICENSE&quot;]</p>
+<p>3. Add a README Badge (Optional)</p>
+<p>[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)</p>
+<p>4. Block Anthropic Crawlers on Self-Hosted Sites/Docs (Optional)</p>
+<p>For your own websites or documentation hosts (note: robots.txt does not govern GitHub-hosted repositories):</p>
+<p>User-agent: ClaudeBot Disallow: /</p>
+<p>User-agent: Claude-Web Disallow: /</p>
+<p>User-agent: Claude-User Disallow: /</p>
+<p>User-agent: Claude-SearchBot Disallow: /</p>
+<p>User-agent: anthropic-ai Disallow: /</p>
+<p>Important Notes</p>
+<p>Source-available, not OSI Open Source or FSF Free Software: Because the Open Source Definition forbids restrictions targeting specific persons or organizations (OSD §5), MITNC-1.0 is a source-available license derived from MIT. GitHub will display it as Other / custom license.</p>
+<p>Third-party &amp; upstream code: Only apply MITNC-1.0 to work where you hold copyright or have permission to relicense. Never strip upstream MIT, Apache-2.0, BSD, or GPL notices from third-party dependencies or forks.</p>
+<p>Not legal advice: MITNC-1.0 is provided as-is without legal representation. Consult qualified counsel if you require formal legal advice for your jurisdiction.</p>
+<p>License</p>
+<p>This repository itself is licensed under MITNC-1.0.</p>
+  </article>
+  <p class="source-link"><a href="https://github.com/the-shop/mitnc" rel="noreferrer">Continue reading at github.com →</a></p>
+  <p class="permalink">Permalink: <a href="https://espipj.github.io/hn-newspaper-site/story/2026-12-20/50966598.html">https://espipj.github.io/hn-newspaper-site/story/2026-12-20/50966598.html</a></p>
+</main>
+<footer>
+  <p><strong>EPUB:</strong> <a href="https://github.com/espipj/hn-newspaper-site/releases/tag/hn-daily-2026-12-20">Download the 2026-12-20 edition from GitHub Releases</a></p>
+  <p><a href="../../index.html">Today</a> · <a href="../../archive/index.html">All editions</a> · <a href="https://github.com/espipj/hn-newspaper">Source</a> · <a href="https://news.ycombinator.com">Hacker News</a></p>
+  <p class="small">Generated 20 Dec 2026, 22:00 UTC. No JavaScript, cookies or tracking.</p>
+</footer>
+</body>
+</html>
