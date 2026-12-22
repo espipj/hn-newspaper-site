@@ -20,7 +20,7 @@
 <header class="masthead">
   <p class="eyebrow"><a href="../../index.html">HN Daily</a> / <a href="../../archive/2026-12-22/index.html">Tue 22 Dec 2026</a></p>
   <h1>Opus 5.6 and Sonnet 5.6</h1>
-  <p class="meta">anthropic.com · 942 points · 1121 comments · by _hmj</p>
+  <p class="meta">anthropic.com · 1282 points · 1380 comments · by _hmj</p>
   <nav aria-label="Story links">
     <a href="../../archive/2026-12-22/index.html">Edition</a>
     <a href="../../archive/index.html">Archive</a>
@@ -39,7 +39,7 @@
 <p>Both models are rolling out in Claude Duet, our proactive agent for everyday work, and their improved spatial skills contribute to Claude 3D Builds, a new type of artifact where Claude can easily create and refine 3D models from user instructions.</p>
 <p>For the holidays, we’re increasing usage limits up to 2x for customers on eligible paid plans from December 21 to January 3. See the Availability section for more details.</p>
 <p>We have implemented a series of strong safeguards for Opus 5.6 and Sonnet 5.6 to prevent misuse in areas that present the highest risk (and we held back the general release of Opus 5.6 to strengthen some of these protections in light of its capabilities). These safeguards cover biology, cybersecurity, a narrow slice of AI research (LLM pretraining, not everyday coding or machine learning), and cryptography; in most cases, the safeguards will redirect certain requests to an earlier model. At present, the safeguards are conservative, and we know they might prevent some users from doing valuable work. We would rather start too strict, and narrow the safeguards as we reduce false positives over time, than risk harm from our models being misused.</p>
-<p>In our automated behavioral audit, Opus 5.6 and Sonnet 5.6 matched or improved on our recent models on most measures of misaligned behavior. Our full range of prerelease safety and alignment tests is reported in the Claude Opus 5.6 and Claude Sonnet 5.6 system card. In addition, we have updated Claude’s constitution, the document that describes our vision for the models’ behavior.</p>
+<p>In our automated behavioral audit, Opus 5.6 and Sonnet 5.6 matched or improved on our recent models on most measures of misaligned behavior. Our full range of prerelease safety and alignment tests is reported in the Claude Opus 5.6 and Claude Sonnet 5.6 System Card. In addition, we have updated Claude’s constitution, the document that describes our vision for the models’ behavior.</p>
 <p>Benchmarks</p>
 <p>The table below shows how Claude Opus 5.6 and Claude Sonnet 5.6 compare with their predecessors and with other models in the industry:</p>
 <p>Opus 5.6Sonnet 5.6GPT-6.3 AstraGemini 4 NeonGemini Helium</p>
@@ -87,9 +87,9 @@
 <p>Here’s what some testers told us about Opus 5.6 and Sonnet 5.6:</p>
 <p>Safety</p>
 <p>Below, we discuss the safeguards we’re launching with Claude Opus 5.6 and Claude Sonnet 5.6, and also what we learned about the models’ behavior in our prerelease safety testing.</p>
-<p>Opus 5.6 was also tested by external evaluators, including the UK AI Security Institute, 10a Labs, Frontier Design Group, and METR. Summaries of their findings, along with the full details of our safety testing, are in the Claude Opus 5.6 and Claude Sonnet 5.6 system card.2</p>
+<p>Opus 5.6 was also tested by external evaluators, including the UK AI Security Institute, 10a Labs, Frontier Design Group, and METR. Summaries of their findings, along with the full details of our safety testing, are in the Claude Opus 5.6 and Claude Sonnet 5.6 System Card.2</p>
 <p>Safeguards</p>
-<p>To prevent Opus 5.6 and Sonnet 5.6 from being used for harmful purposes, our safety mechanisms block certain categories of activity. In most cases, a classifier (an automated screening system) will redirect a potentially harmful query to a less capable model and notify the user (this happens automatically in our apps and can be enabled by developers using our API). The diagram below summarizes our safeguards for both models, and what they do and do not block; the topics covered by the safeguards are then discussed.</p>
+<p>To prevent Opus 5.6 and Sonnet 5.6 from being used for harmful purposes, our safety mechanisms block certain categories of activity. In most cases, a classifier (an automated screening system) will redirect a potentially harmful query to a less capable model and notify the user. (This happens automatically in our apps and can be enabled by developers using our API.) The diagram below summarizes our safeguards for both models, and what they do and do not block; the topics covered by the safeguards are then discussed.</p>
 <p>Biology</p>
 <p>Opus 5.6 has stronger biological research skills than any model we’ve released so far. To prevent misuse in biology, we’ve been applying safeguards to our most capable models since we released Claude Opus 4 in May 2025. In June 2026, to stay ahead of the increasing levels of risk, we added broader safeguards covering many potentially dangerous areas of biological research. This fall, we concluded that the coverage of these safeguards needed to improve even further before we could release Claude Opus 5.6, and we delayed the model’s public deployment until these protections met a higher bar.</p>
 <p>Our Responsible Scaling Policy calls for additional safeguards once our models reach certain thresholds of capability. One of them, CB-2, applies when a model without safeguards could provide the scarce expertise a well-resourced team would need to build a novel chemical or biological weapon. We have now determined that, without safeguards, Opus 5.6 meets this threshold. We’re comfortable releasing it due to our improved biological safeguards, as well as other protections like ongoing red-teaming. Biology requests blocked on Opus 5.6 will be redirected to Opus 5. Sonnet 5.6 does not meet the CB-2 threshold, but it is capable enough in biology that we are applying the same safeguards to a Sonnet model for the first time. Requests blocked on Sonnet 5.6 will be redirected to Sonnet 5.5. Blocks for both models will include some seemingly unrelated work while we work to reduce false positives.</p>
@@ -101,7 +101,7 @@
 <footer>
   <p><strong>EPUB:</strong> <a href="https://github.com/espipj/hn-newspaper-site/releases/tag/hn-daily-2026-12-22">Download the 2026-12-22 edition from GitHub Releases</a></p>
   <p><a href="../../index.html">Today</a> · <a href="../../archive/index.html">All editions</a> · <a href="https://github.com/espipj/hn-newspaper">Source</a> · <a href="https://news.ycombinator.com">Hacker News</a></p>
-  <p class="small">Generated 22 Dec 2026, 01:05 UTC. No JavaScript, cookies or tracking.</p>
+  <p class="small">Generated 22 Dec 2026, 23:37 UTC. No JavaScript, cookies or tracking.</p>
 </footer>
 </body>
 </html>

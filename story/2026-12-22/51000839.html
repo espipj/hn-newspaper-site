@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DeepSeek prices may be causing Anthropic to influence government regulations · HN Daily</title>
+  <meta name="description" content="Writing, software, photography, and resume.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://espipj.github.io/hn-newspaper-site/story/2026-12-22/51000839.html">
+  <meta property="og:title" content="DeepSeek prices may be causing Anthropic to influence government regulations · HN Daily">
+  <meta property="og:description" content="Writing, software, photography, and resume.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://espipj.github.io/hn-newspaper-site/story/2026-12-22/51000839.html">
+  <meta property="og:site_name" content="HN Daily">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to article</a>
+<header class="masthead">
+  <p class="eyebrow"><a href="../../index.html">HN Daily</a> / <a href="../../archive/2026-12-22/index.html">Tue 22 Dec 2026</a></p>
+  <h1>DeepSeek prices may be causing Anthropic to influence government regulations</h1>
+  <p class="meta">mutable.cc · 1181 points · 623 comments · by 0xbadcafebee</p>
+  <nav aria-label="Story links">
+    <a href="../../archive/2026-12-22/index.html">Edition</a>
+    <a href="../../archive/index.html">Archive</a>
+    <a href="https://github.com/espipj/hn-newspaper-site/releases/tag/hn-daily-2026-12-22">EPUB</a>
+    <a href="https://mutable.cc/blog/deepseek-is-crushing-anthropic/" rel="noreferrer">Original</a>
+    <a href="https://news.ycombinator.com/item?id=51000839" rel="noreferrer">HN discussion</a>
+  </nav>
+</header>
+<main id="main">
+  <p class="lede">Writing, software, photography, and resume.</p>
+  
+  <article class="article-text">
+    <p>2026-12-20 · 7 min read</p>
+<p>DeepSeek&#39;s low open model prices may be hurting Anthropic&#39;s ability to compete, causing Anthropic to lobby for &quot;frontier&quot; control of the entire AI market</p>
+<p>Tracking AI cost</p>
+<p>I use AI for coding and research. I&#39;m sometimes a bit of a penny-pincher, so I want to get the most value for my dollar.</p>
+<p>One of my pet projects is tracking AI inference cost, particularly AI subscriptions.</p>
+<p>Many things change between AI models, providers, etc. It&#39;s hard to compare them. But you can basically generalize &quot;X model is close in performance to Y model&quot;, and go from there.</p>
+<p>There&#39;s a lot of factors to consider:</p>
+<p>&quot;how much am I spending per token I use&quot; (often lack clear numbers from providers)</p>
+<p>&quot;strength&quot; of the models (hard to compare; benchmarks are inaccurate)</p>
+<p>&quot;how many tokens did X model take to solve the problem&quot; (more tokens = more cost)</p>
+<p>If a model solves the same problem with fewer tokens, it costs less, so it&#39;s a better value. But if the price per token is low enough, even lower-performing models are fine.</p>
+<p>DeepSeek is way cheaper than Claude</p>
+<p>DeepSeek model v4.1 Flash 1214 has a &quot;strength&quot; around that of Anthropic&#39;s Claude Sonnet 5.5. Nowhere near the strongest AI model, but good enough for general work (especially coding).</p>
+<p>The thing is: the price of DeepSeek is way lower than Sonnet.</p>
+<p>Anthropic&#39;s Claude Pro $20 monthly subscription provides ~$888/month of API usage.</p>
+<p>Estimated $/request: $0.000745</p>
+<p>OpenCode Go&#39;s $10 monthly subscription provides ~2.9 billion tokens of DeepSeek&#39;s model, around $100 worth of API usage.</p>
+<p>Estimated $/request: $0.0002103</p>
+<p>DeepSeek on OpenCode Go is 3.5x cheaper than Claude.</p>
+<p>But it gets worse. Much worse...</p>
+<p>If you don&#39;t use a subscription (there are reasons why you wouldn&#39;t; ToS, rate limits, etc), the way you&#39;d use an AI model is paying the API listed price (kinda like MSRP). Normally API prices are &gt;10x more expensive than subscriptions.</p>
+<p>But for this model, unlike almost any other model in the world, the next cheapest DeepSeek provider isn&#39;t a subscription plan. It&#39;s an API endpoint.</p>
+<p>Model Provider Cost per request (approx) Price vs Sonnet</p>
+<p>Claude Sonnet 5.5 Anthropic $0.033100</p>
+<p>DS v4.1 Flash 1214 ModelRun $0.000586 56.5x less</p>
+<p>DS v4.1 Flash 1214 Fireworks $0.000638 51.9x less</p>
+<p>DS v4.1 Flash 1214 Together $0.000841 39.4x less</p>
+<p>DS v4.1 Flash 1214 DekaLLM $0.000879 37.7x less</p>
+<p>DS v4.1 Flash 1214 Pearl $0.000903 36.7x less</p>
+<p>DS v4.1 Flash 1214 Cloudflare $0.000980 33.8x less</p>
+<p>DS v4.1 Flash 1214 Hyperbolic $0.000981 33.7x less</p>
+<p>I don&#39;t care how much more efficient you think a frontier model is, it&#39;s not 50x more efficient.</p>
+<p>In OpenRouter&#39;s AI model usage rankings, DeepSeek&#39;s models are 3 of the top 5 most used models. The fourth is a free model!</p>
+<p>Sure, frontier models are still &quot;the smartest&quot;... but you don&#39;t need Albert Einstein to write a CRUD app. It makes no sense to pay a fortune for the same work.</p>
+<p>And this isn&#39;t just an open models thing. Anthropic&#39;s model is 6x more expensive per task than a comparable OpenAI model.</p>
+<p>I think Anthropic have known they are going to be more expensive for a long time (since at least 2025). And I don&#39;t think they can flip a switch and get cheaper. So they need a new way to compete.</p>
+<p>Anthropic&#39;s solution? Anti-competition &amp; regulatory capture</p>
+<p>It appears Anthropic are using lobbying and government regulations to capture the market and hold back competitors.</p>
+<p>Anthropic will now block AI research on AI pretraining.</p>
+<p>&quot;He said Anthropic is taking these steps voluntarily, but that the company &quot;would “prefer” that the government pass laws “that would apply to every frontier developer, including us, with waiting periods of perhaps 60–90 days and government power to block training runs or model releases.”&quot;</p>
+<p>Of course, this will only apply to externally published AI models. Anthropic will still allow itself to advance and use its own internal models, for their own uses.</p>
+<p>Anthropic continues to call for regulation.</p>
+<p>&quot;Currently, a voluntary review of models exists via a June executive order from the Trump administration, but no federal laws regulate the technology, putting states in a position to fill the gap. In September, California introduced two laws — one on third-party verification of AI systems and another to create a state registry for AI auditors featuring standards for independence, transparency and integrity that match existing AI safety laws.&quot;</p>
+<p>Anthropic was the only frontier AI provider refusing to sign a letter urging the government not to block open models.</p>
+<p>Anthropic wants government approval for all AI models, including open models.</p>
+<p>Open-weight models are downloaded and run locally. Abliteration allows one to remove safeguards after downloading. The only way to have unilateral control over an open model is to make downloading it illegal, or enforce it be trained with such a small amount of material as to be useless.</p>
+<p>And it&#39;s working</p>
+<p>Anthropic has written many posts about how dangerous and unsafe AI is. And all this fear, uncertainty and doubt appears to be working.</p>
+<p>In 2025 California passed a bill to regulate AI labs, and in 2027 they can decide to tighten this down from the frontier labs down onto anyone else. Anthropic supported this bill.</p>
+<p>California is passing the ASSURE Act, which puts state regulators inside AI companies.</p>
+<p>State-level guardrails, mandatory pre-release waiting periods, and explicit efforts to slow down development.</p>
+<p>Having companies fund market-rate inspectors risks creating conflicts of interest similar to pre-2008 credit rating agencies, and finding talent for this role is difficult.</p>
+<p>The state keeps a right to implement a kill-switch on AI training, use, and release.</p>
+<p>New York has passed its own bill.</p>
+<p>Four US states are trying to force courts to mandate safety measures for AI, including holding them liable for harms the AI causes.</p>
+<p>To mitigate what they claim is a significant risk, the attorneys general have asked the court to stop firms from continuing to train and release &quot;high-risk AI&quot; until it can be independently verified that the models &quot;are reasonably safe&quot;.</p>
+<p>(In my opinion, this is equivalent to holding a steel manufacturer liable for gun deaths)</p>
+<p>Multiple Super PACs were formed and funded with hundreds of millions of dollars to lobby for AI regulation. They are mostly formed and funded by AI companies.</p>
+<p>Public First PAC (Anthropic)</p>
+<p>Jobs and Democracy PAC (Democrat version of same)</p>
+<p>Defending Our Values PAC (Republican version of same)</p>
+<p>AI Accountability Super PAC (Anthropic)</p>
+<p>Leading the Future (OpenAI)</p>
+<p>Guardrails Alliance</p>
+<p>Who Decides (Democrats)</p>
+<p>Tomorrow Together (Democrats)</p>
+<p>These new regulations will make any development or use of AI extremely expensive, legally hazardous, and fraught with the danger of government intervention (including censorship, spying, moral/ideological policing, etc).</p>
+<p>Almost no other AI companies (that don&#39;t have hundreds of billions of dollars squirreled away) will be able to compete in this new uber-regulated reality. Which is fantastic for Anthropic, as it means their over-priced AI will be your only option.</p>
+<p>Fighting the status quo</p>
+<p>Weird as it is, I think there might be a solution to this.</p>
+<p>I think we should double-down on open models.</p>
+<p>You can see from discussion online (and OpenRouter&#39;s leaderboard..) that people love open models. I think if we use and promote open models more often, it will be harder for the uber-rich to convince politicians to shut them out.</p>
+<p>AI doesn&#39;t control how it&#39;s used; humans do. Rather than trying to shut AI labs out of competition, we should be holding the wielders of AI accountable. Don&#39;t sue the knife-maker; sue the knife-holder.</p>
+<p>If people break the law, flood networks with spam, steal content and reuse it without respecting its ToS, etc, the law can hold them accountable. If an audit of your company can&#39;t show the provenance of all your data, and that you acquired it by legal means (not indiscriminate AI scraping), there should be legal/financial consequences.</p>
+<p>And we can (should!) hold users accountable too. If a user uses an AI tool for harm, hold them liable. This goes not only for security, but any kind of harm (exploitative images/videos, etc).</p>
+<p>Why open models are important</p>
+<p>I think we also need to give our government representatives a call and remind them of how important open models are.</p>
+<p>Dr. Fei-Fei Li says open models are critical to the future of scientific research.</p>
+<p>The Linux Foundation and NVIDIA think open models are critical to securing AI.</p>
+<p>RedHat thinks open models are important for the best ROI.</p>
+<p>Sebastian Raschka explains how open models helped make frontier AI models better.</p>
+<p>The Brookings Institution agrees.</p>
+<p>Both open-source and open-weight models are important tools to help the next generation of AI researchers and entrepreneurs learn about AI. Solutions built on open models can also be much more cost-effective over the longer term than solutions that rely on continual payments to providers of closed models.</p>
+<p>Consider the inadvertent July 2026 intrusion into Hugging Face’s infrastructure by a pair of OpenAI models that escaped their sandbox. In a post describing how it analyzed the intrusion, Hugging Face explained that the “models we reached for first [to help investigate], Claude Opus and Fable, refused a large part of that work: their safety guardrails treated reverse-engineering an exploit the same as launching one.”</p>
+<p>Providers of closed systems will be limited in how many harnesses they will build for their models. [..] open-weight systems allow anyone to develop (and potentially monetize) a harness to optimize the model for use in a specific task. More harnesses mean that AI can be useful to more people and for a greater variety of applications.</p>
+<p>Regarding the use of protectionist regulation against Chinese models:</p>
+<p>Protectionist U.S. EV policies have resulted in higher prices and less choice for American EV buyers, less EV innovation in the U.S., and the rapid acceleration of market dominance by Chinese EVs in countries outside the U.S.</p>
+  </article>
+  <p class="source-link"><a href="https://mutable.cc/blog/deepseek-is-crushing-anthropic/" rel="noreferrer">Continue reading at mutable.cc →</a></p>
+  <p class="permalink">Permalink: <a href="https://espipj.github.io/hn-newspaper-site/story/2026-12-22/51000839.html">https://espipj.github.io/hn-newspaper-site/story/2026-12-22/51000839.html</a></p>
+</main>
+<footer>
+  <p><strong>EPUB:</strong> <a href="https://github.com/espipj/hn-newspaper-site/releases/tag/hn-daily-2026-12-22">Download the 2026-12-22 edition from GitHub Releases</a></p>
+  <p><a href="../../index.html">Today</a> · <a href="../../archive/index.html">All editions</a> · <a href="https://github.com/espipj/hn-newspaper">Source</a> · <a href="https://news.ycombinator.com">Hacker News</a></p>
+  <p class="small">Generated 22 Dec 2026, 23:37 UTC. No JavaScript, cookies or tracking.</p>
+</footer>
+</body>
+</html>
