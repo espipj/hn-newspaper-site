@@ -27,11 +27,15 @@ body {
 }
 a { color: inherit; text-decoration-thickness: 0.15em; text-underline-offset: 0.18em; }
 a:hover, a:focus { background: var(--accent); color: var(--accent-ink); }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 1rem; top: 1rem; background: var(--accent); color: var(--accent-ink); padding: 0.5rem 1rem; z-index: 10; }
 .masthead { border: var(--line); background: var(--accent); color: var(--accent-ink); padding: clamp(1rem, 2vw, 2rem); margin-bottom: 2rem; }
 .masthead a { color: inherit; }
+/* The masthead is already yellow, so invert the link highlight there and use
+   a black focus ring instead of yellow-on-yellow. */
+.masthead a:hover, .masthead a:focus { background: var(--accent-ink); color: var(--accent); }
+.masthead :focus-visible { outline-color: var(--accent-ink); }
 .eyebrow { margin: 0 0 0.5rem; text-transform: uppercase; letter-spacing: 0.12em; font-weight: 700; font-size: 0.8rem; }
 h1 { margin: 0; font-size: clamp(2.2rem, 6vw, 5rem); line-height: 0.95; letter-spacing: -0.04em; text-transform: uppercase; }
 .standfirst { max-width: 55ch; margin: 1rem 0 0; font-weight: 700; }
@@ -58,6 +62,11 @@ footer { border-top: var(--line); margin-top: 3rem; padding-top: 1rem; }
 @media (max-width: 40rem) {
   .story-card { grid-template-columns: 1fr; }
   .rank { font-size: 1.25rem; }
+}
+/* HIG accessibility › Mobility: keep primary touch targets at 44 pt. */
+@media (pointer: coarse) {
+  nav a, .links a, .archive-list a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
+  .archive-list li { align-items: center; min-height: 44px; padding-block: 0.35rem; }
 }
 @media print {
   nav, .links, footer { display: none; }
