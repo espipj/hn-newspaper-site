@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Neutrino-2: Frontier 26B Reasoning in 4.8 GB · HN Daily</title>
+  <meta name="description" content="A 26.4-billion-parameter looped reasoning model compressed 11× down to 4.8 GB: 98.8% of the official release&#39;s accuracy across nine benchmarks, over 100 tok/s on a fanless 16 GB MacBook Air, 2,073 tok/s on one H100, and full 131K context…">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fffdf0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://espipj.github.io/hn-newspaper-site/story/2026-12-24/51033885.html">
+  <meta property="og:title" content="Neutrino-2: Frontier 26B Reasoning in 4.8 GB · HN Daily">
+  <meta property="og:description" content="A 26.4-billion-parameter looped reasoning model compressed 11× down to 4.8 GB: 98.8% of the official release&#39;s accuracy across nine benchmarks, over 100 tok/s on a fanless 16 GB MacBook Air, 2,073 tok/s on one H100, and full 131K context…">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://espipj.github.io/hn-newspaper-site/story/2026-12-24/51033885.html">
+  <meta property="og:site_name" content="HN Daily">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to article</a>
+<header class="masthead">
+  <p class="eyebrow"><a href="../../index.html">HN Daily</a> / <a href="../../archive/2026-12-24/index.html">Thu 24 Dec 2026</a></p>
+  <h1>Neutrino-2: Frontier 26B Reasoning in 4.8 GB</h1>
+  <p class="meta">fermionresearch.com · 697 points · 322 comments · by thrtythreeforty</p>
+  <nav aria-label="Story links">
+    <a href="../../archive/2026-12-24/index.html">Edition</a>
+    <a href="../../archive/index.html">Archive</a>
+    <a href="https://github.com/espipj/hn-newspaper-site/releases/tag/hn-daily-2026-12-24">EPUB</a>
+    <a href="https://www.fermionresearch.com/research/neutrino-2/" rel="noreferrer">Original</a>
+    <a href="https://news.ycombinator.com/item?id=51033885" rel="noreferrer">HN discussion</a>
+  </nav>
+</header>
+<main id="main">
+  <p class="lede">A 26.4-billion-parameter looped reasoning model compressed 11× down to 4.8 GB: 98.8% of the official release&#39;s accuracy across nine benchmarks, over 100 tok/s on a fanless 16 GB MacBook Air, 2,073 tok/s on one H100, and full 131K context…</p>
+  
+  <article class="article-text">
+    <p>A 26.4-billion-parameter looped reasoning model compressed 11× down to 4.8 GB: 98.8% of the official release&#39;s accuracy across nine benchmarks, over 100 tok/s on a fanless 16 GB MacBook Air, 2,073 tok/s on one H100, and full 131K context in 6.3 GB of RAM with Fermion-KV.</p>
+<p>Figure 1 · Intelligence-vs-Size Frontier</p>
+<p>4.8 GB Neutrino-2 across all nine reasoning, math, coding, and tool-use benchmarks</p>
+<p>65%70%75%80%85%90%3 GB10 GB30 GB100 GB300 GB700 GBFITS 16 GB AIR12.7 GB ceilingQwen3.5-9B · 19.3 GB · 82.5%Nemotron-3-Nano 30B · 19.3 GB · 78.3%Nemotron-Puzzle 75B · 47.6 GB · 82.2%Gemma 4 26B · 51.6 GB · 82.6%Gemma 4 31B · 62.6 GB · 85.2%Qwen3.6-35B · 71.9 GB · 85.2%Qwen3.5-35B · 71.9 GB · 85.3%Nemotron-Super 120B · 80.3 GB · 83.7%Majorana-1 · 5.6 GB · 82.0%LookAtMyQuant v4 · 4.7 GB · 79.2%Loyal-6GB · 6.2 GB · 74.8%Gemma 4 12B QAT · 7.0 GB · 77.2%Qwen3.5-4B · 9.3 GB · 79.1%Loyal Pack-of-Pups · 11.6 GB · 63.3%Gemma 4 E4B · 16.0 GB · 69.4%Nemotron-3.5 30B · 21.6 GB · 81.9%Qwen3.5-27B · 55.6 GB · 86.1%Mistral-Small-4 119B · 121 GB · 78.0%Qwen3.5-122B · 250 GB · 86.7%Nemotron-Ultra 550B · 352 GB · 86.8%Mistral-Large-3 675B* · 682 GB · 80.9%DeepSeek-V3.2 671B · 689 GB · 85.0%Qwen3.5-397B · 807 GB · 87.8%Official release · 19.5 GB · 84.1%Neutrino-2 · 4.8 GB · 82.2%Neutrino-24.8 GB · 82.2%Official releaseMajorana-1LookAtMyQuant v4Loyal-6GBGemma 4 12B QATQwen3.5-4BLoyal Pack-of-PupsGemma 4 E4BNemotron-3.5 30BQwen3.5-27BMistral-Small-4 119BQwen3.5-122BNemotron-Ultra 550BMistral-Large-3 675B*DeepSeek-V3.2 671BQwen3.5-397BCheckpoint size on disk (GB, log scale)MMLU-Pro accuracy (%)</p>
+<p>Figure 1. Checkpoint size on disk (log scale) versus accuracy across verified Dec 2025 to Dec 2026 open-weight models and sub-2-bit peers (blue curve: upper-left Pareto frontier; blue dot: Neutrino-2; amber: official release; gray: peers). Hover any dot for model, size, and score (*Mistral-Large-3 675B is non-reasoning; BFCL includes identical single-turn FC runs only).</p>
+<p>Today we are releasing Neutrino-2: a 26.4-billion-parameter reasoning model in 4.8 GB. That is 11× smaller than its 16-bit weights, small enough to put a frontier-class reasoner on a fanless laptop.1 Neutrino-2 is built on Inkling-2-Mini by Thinking Machines Lab.</p>
+<p>At under a tenth of its full-precision size, Neutrino-2 keeps 98.8% of the official release’s accuracy across nine benchmarks. It ties the official release on MATH-500, beats it on HumanEval+, BFCL and MGSM, and finished all 11,689 evaluation prompts without a single repetition loop.</p>
+<p>That gives Neutrino-2 the highest intelligence density of any open model available today: 16.8 points per GB. At 4.8 GB it beats open models up to 142× its size. It tops 675B Mistral-Large-3 (non-reasoning) and 119B Mistral-Small-4 on graduate-level science and general reasoning, Qwen4-35B on sandboxed coding and instruction following, and Nemotron-3.5 30B and Gemma 4 26B on reasoning and competition math. Against every sub-2-bit release (Majorana-1, Bonsai 2.5, LookAtMyQuant, Loyal, Unsloth), it is first in accuracy retained and first in speed on Apple silicon.</p>
+<p>And it is fast. On a fanless 16 GB Apple M5 MacBook Air, Neutrino-2 runs at up to 102.1 tok/s sustained, with single steps hitting 150 tok/s. That is over 6× faster than Bonsai 2.5 27B and nearly 4× faster than the fastest other 25B+ model we ran on the same laptop. Switch the GPU off and it still runs at 17.3 tok/s on CPU cores alone, faster than Bonsai 2.5 27B, Gemma 4 12B and Loyal-Puli 30B on the full GPU. Even without the draft head it runs at 44.4 tok/s, 1.7× faster than the fastest other 25B+ model we ran. With Fermion-KV, our new KV-cache compression, the full 131,072-token context fits in 6.3 GB of RAM. On one NVIDIA H100 it serves 2,073 tok/s.</p>
+<p>Compressing a Looped Model</p>
+<p>Looped models are the hardest kind of model to compress. Part of the network runs again and again on every token, so any error in that core is fed back into itself and compounds across long reasoning chains.</p>
+<p>Standard low-bit formats don’t fit this architecture either. Community builds fall back to 4-bit and 8-bit for large parts of the network and stall between 7 GB and 9 GB, still losing accuracy. Neutrino-2 keeps the full reasoning loop and lands at 4.8 GB, the highest intelligence density of any open model available today.</p>
+<p>Table 1 · Intelligence Density Across Current Open Models (MMLU-Pro + GPQA-Diamond Points per GB)</p>
+<p>ModelSizeMMLU-ProGPQA-DiamondAvgDensity (pts/GB)</p>
+<p>Neutrino-24.8 GB82.2%78.8%80.5%16.8</p>
+<p>LookAtMyQuant v44.7 GB79.2%75.0%77.1%16.3</p>
+<p>Majorana-15.6 GB82.0%77.8%79.9%14.3</p>
+<p>Gemma 4 12B QAT7.0 GB77.2%78.8%78.0%11.2</p>
+<p>Qwen3.5-4B9.3 GB79.1%76.2%77.7%8.3</p>
+<p>Official release19.5 GB84.1%85.6%84.8%4.3</p>
+<p>Nemotron-3.5 30B NVFP421.6 GB81.9%75.4%78.7%3.6</p>
+<p>Mistral-Small-4 119B FP8120.9 GB78.0%71.2%74.6%0.6</p>
+<p>Mistral-Large-3 675B FP8*681.5 GB80.9%64.1%72.5%0.1</p>
+<p>Nine Benchmarks, 98.8% of the Official Release</p>
+<p>Perplexity hides how compressed models really fail: loops halfway through a proof, broken JSON in tool calls, code that almost works, collapse outside English. So we tested what matters. Neutrino-2 went head to head with the 19.5 GB official release on nine reasoning, math, coding, instruction-following, tool-use and multilingual benchmarks, under an identical setup.2</p>
+<p>Table 2 · Nine-Benchmark Scoreboard vs. the 19.5 GB Official Release</p>
+<p>BenchmarkNeutrino-2 (4.8 GB)Official release (19.5 GB)Retained</p>
+<p>MATH-50098.40%98.40%100.00%</p>
+<p>GSM8K96.36%96.44%99.92%</p>
+<p>HumanEval+93.29%92.68%100.66%</p>
+<p>MGSM (11 languages)89.78%89.38%100.45%</p>
+<p>IFEval (strict)89.65%92.98%96.42%</p>
+<p>MMLU-Pro82.20%84.05%97.80%</p>
+<p>GPQA-Diamond78.79%85.61%92.03%</p>
+<p>BFCL78.06%76.13%102.54%</p>
+<p>MBPP+76.19%76.46%99.65%</p>
+<p>Average (9 benchmarks)86.97%88.01%98.82%</p>
+<p>At a quarter of the size, Neutrino-2 ties the official release on MATH-500 and beats it on HumanEval+, BFCL function calling and 11-language MGSM. Across all nine it keeps 98.8% of the official release’s average, in a file 4× smaller than the official release and 11× smaller than 16-bit weights.</p>
+<p>Figure 2 · Fidelity to the Official Release</p>
+<p>4.8 GB Neutrino-2 vs. the 19.5 GB official release across all nine benchmarks</p>
+<p>Neutrino-2 (4.8 GB)Official release (19.5 GB)NEUTRINO-2OFFICIALRETAINED70%75%80%85%90%95%100%MATH-50098.4%98.4%100.0%GSM8K96.4%96.4%99.9%HumanEval+93.3%92.7%100.7%MGSM (11 lang)89.8%89.4%100.5%IFEval (strict)89.7%93.0%96.4%MMLU-Pro82.2%84.1%97.8%GPQA-Diamond78.8%85.6%92.0%BFCL78.1%76.1%102.5%MBPP+76.2%76.5%99.7%Average (9)86.97%88.01%98.82%Score (%) across 9 benchmarks (scale starts at 65%)</p>
+<p>Figure 2. Head-to-head comparison between 4.8 GB Neutrino-2 (cobalt) and the 19.5 GB official release (slate) across all nine benchmarks (86.97% vs. 88.01% average, 98.8% retained). Bold values mark the four benchmarks where Neutrino-2 matches or beats the official release.</p>
+<p>No sub-2-bit release keeps more. Neutrino-2 sets the high-water mark for base-model accuracy retained at 98.8%, and it gets there clean. Other sub-2-bit releases ban tokens to stop repetition loops, or unpack back to 56 GB to 112 GB inside server runtimes. The official model card warns that it can get stuck in long reasoning loops. Neutrino-2 ran all 11,689 prompts without one, straight from its packed 4.8 GB weights.</p>
+<p>Figure 3 · Sub-2-Bit Accuracy Retention</p>
+<p>Highest base-model benchmark retention in the sub-2-bit class</p>
+<p>80%85%90%95%100%Neutrino-24.8 GB98.8% (Avg-9)Majorana-15.6 GB98.3% (same Avg-9)Bonsai 2.5 27B6.0 GB97.4% (reported, 16 benchmarks)Majorana-1S4.9 GB96.9% (reported, 14 benchmarks)LookAtMyQuant v44.7 GB93.6% (same Avg-9)Loyal Pack-of-Pups11.6 GB92.0% (reported, 7 benchmarks)Loyal-Puli 30B7.0 GB85.0% (reported, 8 benchmarks)Base-model benchmark accuracy retained (%, scale starts at 80%)</p>
+<p>Figure 3. Verified base-model benchmark-accuracy retention across sub-2-bit releases (excluding top-1 token agreement metrics and single-benchmark subsets). Neutrino-2 ranks first at 98.8% in 4.8 GB, ahead of Majorana-1 (98.3% on the identical Avg-9 suite), Bonsai 2.5 27B (97.4% reported on its own 16-benchmark suite), and LookAtMyQuant v4 (93.6% on the identical Avg-9 suite). Rows marked reported use each vendor’s own published suite.</p>
+<p>Table 3 · Sub-2-Bit Size and Benchmark Retention</p>
+<p>ModelSizeBase Retention</p>
+<p>Neutrino-24.8 GB98.8%</p>
+<p>Majorana-15.6 GB98.3%</p>
+<p>Bonsai 2.5 27B6.0 GB97.4% (reported)</p>
+<p>Majorana-1S4.9 GB96.9% (reported)</p>
+<p>LookAtMyQuant v44.7 GB93.6%</p>
+<p>Loyal Pack-of-Pups11.6 GB92.0% (reported)</p>
+<p>Loyal-Puli 30B7.0 GB85.0% (reported)</p>
+<p>That fidelity carries across every real-world capability axis, not just multiple-choice tests. Figure 4 places Neutrino-2 directly beside the 19.5 GB official release across sandboxed Python coding, competition math, and strict instruction following, while Figure 5 summarizes the verified accuracy margin of 4.8 GB Neutrino-2 over larger official open checkpoints.</p>
+<p>Figure 4 · Coding, Math &amp; Instruction Following</p>
+<p>Tracking the official release across code execution, math, and strict formatting</p>
+<p>HUMANEVAL+Neutrino-2 (4.8 GB)93.3%Official release (19.5 GB)92.7%Majorana-1 (5.6 GB)92.7%Muse-Glimmer (55.7 GB)96.3%Loyal-6GB (6.2 GB)87.3%LookAtMyQuant (4.7 GB)86.6%Loyal-Puli 30B (7.0 GB)76.2%MBPP+Official release (19.5 GB)76.5%Neutrino-2 (4.8 GB)76.2%Majorana-1 (5.6 GB)75.9%Loyal-6GB (6.2 GB)74.5%LookAtMyQuant (4.7 GB)74.1%Qwen4-35B (113.6 GB)70.9%Loyal-Puli 30B (7.0 GB)65.9%MATH-500Neutrino-2 (4.8 GB)98.4%Official release (19.5 GB)98.4%Qwen3.6-35B (71.9 GB)96.7%Nemotron-3.5 (BF16, 65.8 GB)96.4%LFM2.5-24B (13.6 GB)96.0%Gemma 4 26B (51.6 GB)95.7%Nemotron-4B (7.9 GB)95.4%IFEVAL STRICTOfficial release (19.5 GB)93.0%Neutrino-2 (4.8 GB)89.7%Loyal-6GB (6.2 GB)88.5%Nemotron-4B (7.9 GB)87.9%Qwen4-35B (113.6 GB)87.1%Loyal-Puli 30B (7.0 GB)84.3%LookAtMyQuant (4.7 GB)80.8%Neutrino-2 (4.8 GB)Official release (19.5 GB)Official open modelsSub-2-bit peers</p>
+<p>Figure 4. Side-by-side capability comparison across HumanEval+, MBPP+, MATH-500, and IFEval, showing 4.8 GB Neutrino-2 right alongside the 19.5 GB official release, current official reasoning models, and sub-2-bit peers.</p>
+<p>Figure 5 · Punching Above Weight Class</p>
+<p>4.8 GB Neutrino-2 vs. larger official open models (up to 682 GB)</p>
+<p>OFFICIAL MODELSIZE · RATIONEUTRINO-2 (4.8 GB) ACCURACY LEAD (PERCENTAGE POINTS)0+4 pp+8 pp+12 pp+16 ppMistral-Large-3 675B*682 GB · 142×+14.7 pp GPQA-DMistral-Small-4 119B121 GB · 25×+7.6 pp GPQA-DQwen4-35B114 GB · 24×+5.3 pp MBPP+Nemotron-3.5 30B (BF16)66 GB · 14×+3.4 pp GPQA-DGLM-4.7-Flash 31B62 GB · 13×+3.6 pp GPQA-DGemma 4 26B52 GB · 11×+2.7 pp MATH-500Nemotron-3-Puzzle 75B48 GB · 10×+0.8 pp GPQA-DLiquid LFM2.5 24B Q414 GB · 2.8×+4.4 pp GPQA-D*Mistral-Large-3 675B is a non-reasoning instruct model. All figures from official cards and papers.</p>
+<p>Figure 5. Verified accuracy margin of 4.8 GB Neutrino-2 over larger official open models from 14 GB up to 682 GB on disk (2.8× to 142× larger). Every score comes directly from official model cards and papers.</p>
+<p>Head-to-Head Against Qwen4-35B-A3B</p>
+<p>Qwen4-35B-A3B is 113.6 GB in 16-bit: a 35B MoE backbone plus 20B of n-gram embeddings and a 2B MTP module, 56.8B parameters in all. That is 24× the size of Neutrino-2, and it does not fit on a 16 GB laptop even at 4-bit.</p>
+<p>We ran official 16-bit Qwen4-35B-A3B on the same harness as our launch numbers, with the same 11,689 prompts and scoring code. Neutrino-2 averages 87.0% to Qwen4’s 86.4%. It leads on IFEval by 9.7 points, on MBPP+ by 5.6, and on HumanEval+ and MATH-500. Qwen4’s 87.1% on GPQA-Diamond here matches the 86.9% on Qwen’s own card.</p>
+<p>Figure 5b · Qwen-4 Head-to-Head</p>
+<p>4.8 GB Neutrino-2 vs. official 113.6 GB Qwen4-35B-A3B on the same 9-benchmark harness</p>
+<p>Neutrino-2 (4.8…</p>
+  </article>
+  <p class="source-link"><a href="https://www.fermionresearch.com/research/neutrino-2/" rel="noreferrer">Continue reading at fermionresearch.com →</a></p>
+  <p class="permalink">Permalink: <a href="https://espipj.github.io/hn-newspaper-site/story/2026-12-24/51033885.html">https://espipj.github.io/hn-newspaper-site/story/2026-12-24/51033885.html</a></p>
+</main>
+<footer>
+  <p><strong>EPUB:</strong> <a href="https://github.com/espipj/hn-newspaper-site/releases/tag/hn-daily-2026-12-24">Download the 2026-12-24 edition from GitHub Releases</a></p>
+  <p><a href="../../index.html">Today</a> · <a href="../../archive/index.html">All editions</a> · <a href="https://github.com/espipj/hn-newspaper">Source</a> · <a href="https://news.ycombinator.com">Hacker News</a></p>
+  <p class="small">Generated 24 Dec 2026, 23:18 UTC. No JavaScript, cookies or tracking.</p>
+</footer>
+</body>
+</html>
