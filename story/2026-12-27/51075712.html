@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JSON Huang: an algorithm for parsing JSON on GPUs · HN Daily · Sun 27 Dec 2026</title>
+  <meta name="description" content="Sun 27 Dec 2026 edition: An algorithmic overview of JSON parsing on a general-purpose GPU, part 1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fffdf0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://espipj.github.io/hn-newspaper-site/story/2026-12-27/51075712.html">
+  <meta property="og:title" content="JSON Huang: an algorithm for parsing JSON on GPUs · HN Daily · Sun 27 Dec 2026">
+  <meta property="og:description" content="Sun 27 Dec 2026 edition: An algorithmic overview of JSON parsing on a general-purpose GPU, part 1">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://espipj.github.io/hn-newspaper-site/story/2026-12-27/51075712.html">
+  <meta property="og:site_name" content="HN Daily">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23111'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23fffdf0'%3EHN%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to article</a>
+<header class="masthead">
+  <p class="eyebrow"><a href="../../index.html">HN Daily</a> / <a href="../../archive/2026-12-27/index.html">Sun 27 Dec 2026</a></p>
+  <h1>JSON Huang: an algorithm for parsing JSON on GPUs</h1>
+  <p class="meta">chunkofcoal.com · 387 points · 74 comments · by matthewmatthew</p>
+  <nav aria-label="Story links">
+    <a href="../../archive/2026-12-27/index.html">Edition</a>
+    <a href="../../archive/index.html">Archive</a>
+    <a href="https://github.com/espipj/hn-newspaper-site/releases/tag/hn-daily-2026-12-27">EPUB</a>
+    <a href="http://chunkofcoal.com/posts/gpu-json/" rel="noreferrer">Original</a>
+    <a href="https://news.ycombinator.com/item?id=51075712" rel="noreferrer">HN discussion</a>
+  </nav>
+</header>
+<main id="main">
+  <p class="lede">An algorithmic overview of JSON parsing on a general-purpose GPU, part 1</p>
+  
+  <article class="article-text">
+    <p>Editor&#39;s note. I&#39;ve received quite a few requests for benchmarks against simdjson. The motivation behind this series is to share the underlying algorithm for parsing JSON on the GPU and, admittedly, show off pleasant a little.</p>
+<p>I&#39;ve been working locally on getting this parser to outperform simdjson in both raw throughput and energy efficiency. And it&#39;s very promising (I swear). To guide the optimizations, I&#39;m using graph.profile() to see how much GPU time each stage of the computation graph takes.</p>
+<p>My plan is to dedicate a post to each stage of the algorithm, followed by a series of posts documenting the optimizations, profiling results, and benchmarks against simdjson.</p>
+<p>In the meantime, I&#39;d love for you to give pleasant a spin and let me know what you think!</p>
+<p>GPUs can achieve enormous computational throughput on problems that can be parallelized, meaning the work can be divided into smaller tasks that run simultaneously. Originally designed for computer graphics, GPUs now accelerate everything from matrix multiplication to neural network training.</p>
+<p>But what about problems like parsing? Consider the following JSON document:</p>
+<p>[&quot;hello, world&quot;, 28]</p>
+<p>There are 2 commas in this document, but only the second separates values. Imagine assigning a GPU thread to each comma. Both threads see exactly the same byte, and yet each needs to know what came before it to determine whether it’s inside a string.</p>
+<p>The name of the game is figuring out how to express seemingly sequential problems like this in terms of parallel operations. The GOAT himself, Raph Levien , calls these problems Raph Levien: I want a good parallel computer - UCSC Colloquium. Me personally, I’d call them blushingly parallel on account of how excited I get when I discover parallelism where I least expect it.</p>
+<p>In this series, I’ll show how we can parse JSON entirely on the GPU by reducing the problem to a handful of parallel primitives. Along the way, we’ll implement each step using pleasant, a Rust library I’ve been building that brings the ergonomics of Rust iterators to GPU programming.</p>
+<p>In this first post, we’ll outline the algorithm, cover some background on GPU programming, and parallelize a finite state machine to identify strings in JSON.</p>
+<p>The algorithm</p>
+<p>Our goal is to transform a sequence of bytes into a tape, a flat array of JSON tokens that captures the structure of the original document.</p>
+<p>A token is the smallest meaningful unit of JSON. Things like strings, numbers, literals true, false, null, and punctuation {, }, [, ], :, , are all tokens.</p>
+<p>We build the tape in 6 steps. Initially, each thread works on 1 byte. Once we’ve identified the tokens, each thread works on 1 token.</p>
+<p>determine whether the byte falls within a string</p>
+<p>identify the beginning and end of each token by inspecting neighboring bytes</p>
+<p>compute the nesting depth of each token</p>
+<p>use each token’s nesting depth to locate the opening bracket or brace of its enclosing array or object</p>
+<p>assemble the tape</p>
+<p>verify that the token is well formed and its relationship with neighboring tokens and its parent conforms to the JSON grammar defined in RFC 8259</p>
+<p>Before diving into the first step, it’s worth taking a moment to understand how GPUs execute parallel programs and the primitives we’ll be using throughout this series.</p>
+<p>Background: GPU programming is SIMT</p>
+<p>GPUs follow a parallelism model called SIMT (single instruction, multiple threads). You write a shader (code that runs on the GPU) from the perspective of 1 thread, and thousands of threads execute that same shader on different pieces of data.</p>
+<p>To a chunk of coal like me, SIMT is intuitive for problems like converting an image to grayscale . Each thread takes a pixel and computes a weighted sum of its red, green, and blue components. We call problems like this embarrassingly parallel because each thread can work entirely independently.</p>
+<p>Computing the average brightness of the entire image, however, requires some coordination. Each thread can still compute the brightness of its pixel independently, but those results eventually need to be combined.</p>
+<p>GPUs organize threads into workgroups, allowing threads within a workgroup to communicate through shared memory and synchronize using barriers. Since synchronization can leave threads waiting on one another, it’s generally wise to keep as much work local to each thread as possible.</p>
+<p>Some parallel primitives: map and prefix scan</p>
+<p>Our grayscale conversion is an example of a map, a parallel primitive that applies a function to each element of a sequence independently.</p>
+<p>Another particularly useful primitive is the prefix scan, which computes a running result for each element of a sequence. A familiar example is the prefix sum, a prefix scan using addition.</p>
+<p>Input: [1, 2, 3, 4, 5] Prefix sum: [1, 3, 6, 10, 15]</p>
+<p>Parallelizing a prefix sum</p>
+<p>At first glance, a prefix sum seems inherently sequential since each result depends on the previous one. But with a little rearranging, we can sniff out some parallelism.</p>
+<p>Consider computing the prefix sum of the integers from 1 through 8. The trick is to build a reduction tree and hold on to the intermediate sums. By the time we’ve computed the sum of the entire input, we’ll have computed a handful of prefix sums along the way.</p>
+<p>During the up-sweep, we compute partial sums over increasingly large contiguous ranges. During the down-sweep, we propagate known prefixes through the tree to compute the remaining prefix sums. The exciting part of this arrangement is that all additions at a given level of either sweep can happen in parallel.</p>
+<p>Exclusive prefix sum: 0, 1, 3, 6, 10, 15, 21, 28</p>
+<p>In this example, we performed 11 additions across 5 parallel rounds. More generally, this algorithm (Brent–Kung) requires $O(n)$ total work and $O(\log n)$ parallel depth. We call this algorithm work-efficient because it performs asymptotically the same amount of work as a sequential scan.</p>
+<p>Brent–Kung is one of many parallel prefix scan algorithms. If you’re curious about how these algorithms are implemented on the GPU, this is a good place to start.</p>
+<p>Generalizing the prefix sum</p>
+<p>What’s particularly interesting about our parallel prefix sum is how little it relies on addition itself.</p>
+<p>A sequential prefix sum accumulates values from left to right, whereas Brent–Kung groups them according to a reduction tree. Both produce the same results because integer addition is associative.</p>
+<p>$$(a + b) + c = a + (b + c)$$</p>
+<p>Again, I’m just a chunk of coal, so I like to remember associativity as the parentheses don’t matter. The order of the operands, on the other hand, can still matter.</p>
+<p>An exclusive prefix sum includes only the values preceding the current element. At index 0, that prefix is empty, so we use the identity element for addition.</p>
+<p>$$0 + a = a + 0 = a$$</p>
+<p>These 2 properties are sufficient to generalize our parallel prefix scan to an entire class of algebraic structures known as monoids.</p>
+<p>Formally, a monoid is a set $M$ with an associative binary operation $\star : M \times M \to M$ and an identity element $e \in M$. That is, for all $a, b, c \in M$,</p>
+<p>$$(a \star b) \star c = a \star (b \star c)$$</p>
+<p>$$e \star a = a \star e = a$$</p>
+<p>For a more thorough introduction to monoids, I’d recommend Monoids Without Tears.</p>
+<p>Here are 4 familiar examples of monoids.</p>
+<p>SetOperationIdentity</p>
+<p>IntegersAddition $(+)$$0$</p>
+<p>IntegersMultiplication $(\times)$$1$</p>
+<p>BooleansLogical OR $(\lor)$$\mathrm{false}$</p>
+<p>StringsConcatenationEmpty string $\varepsilon$</p>
+<p>From a programming perspective, we can implement a work-efficient parallel prefix scan once and reuse it for any monoid. And as we’ll see shortly, we can get pretty creative with the monoids we construct and the problems we solve with them.</p>
+<p>pleasant</p>
+<p>“Good god, another section that doesn&#39;t dive into the algorithm? ”</p>
+<p>Last section before we dive into the algorithm, I swear!</p>
+<p>So far, we’ve been describing parallel algorithms at a fairly high level. Implementing them on the GPU introduces a number of additional concerns, from partitioning work across workgroups to managing intermediate buffers and synchronizing threads.</p>
+<p>My JSON parser is built on top of pleasant, a Rust library I’ve been building to abstract these concerns behind a small set of composable parallel primitives.</p>
+<p>The API borrows heavily from Rust’s iterators. In fact, here’s the entire compute pipeline we’ll be deriving in this post. Given a GPU buffer of JSON bytes, it determines which bytes fall inside a string.</p>
+<p>let string_state = input .iter() .map(transition) .exclusive_prefix_scan(ComposeTransitions) .map(|prefix| prefix.from_outside);</p>
+<p>pleasant compiles chains of iterator operations into compute shaders, fusing operations where possible to avoid materializing intermediate results in GPU memory.</p>
+<p>Perhaps my favorite feature of pleasant is that its reductions and prefix scans are generic over user-defined monoids. ComposeTransitions happens to be one such monoid.</p>
+<p>Step 1: does my byte fall inside a string?</p>
+<p>Let’s revisit the 2 commas from earlier. Before we can identify tokens, we need to mask out punctuation inside strings, including the comma in &quot;hello, world&quot;.</p>
+<p>[&quot;hello, world&quot;, 28]</p>
+<p>One approach might be to map every quote to a 1 and everything else to a 0, then compute an exclusive prefix sum. This way, if an odd number of quotes precede a byte, it must be inside a string.</p>
+<p>Byte [ &quot; h e l l o , w o r l d &quot; , 2 8 ] Quote? 0 1 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 Prefix Sum 0 0 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 2 2 Inside? 0 0 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0</p>
+<p>This works until we encounter escaped quotes. We now need to distinguish between quotes that delimit strings and quotes that are themselves part of a string. And to complicate things further, backslashes can themselves be escaped. For example, consider this JSON document.</p>
+<p>[&quot;6\&quot;&quot;, 28]</p>
+<p>Our prefix sum counts 3 quotes before the comma, so we end up masking out the very comma that separates the 2 values. By the time we reach the middle quote, everything after becomes incorrect.</p>
+<p>Byte [ &quot; 6 \ &quot; &quot; , 2 8 ] Quote? 0 1 0 0 1 1 0 0 0 0 0 Prefix Sum 0 0 1 1 1 2 3 3 3 3 3 Inside? 0 0 1 1 1 0 1 1 1 1 1</p>
+<p>A finite state machine for identifying strings</p>
+<p>If we were parsing JSON sequentially, we could walk through the document using a finite state machine to track which of 3 possible string states we’re in:</p>
+<p>Outside — we’re outside a string</p>
+<p>Inside — we’re inside a string</p>
+<p>Escaped — we’re inside a string and the next byte is escaped</p>
+<p>We start in the Outside state. And upon encountering a quote, we transition to Inside. If we encounter a backslash inside a string, we transition to Escaped. From there, regardless of what byte we encounter next, we transition back to Inside.</p>
+<p>Let’s revisit the example that broke our first approach and trace the state immediately before consuming each byte.</p>
+<p>Tracking string state in JSONStart outside. Quotes switch between Outside and Inside. A backslash inside a string leads to Escaped, where any byte returns us to Inside. All other transitions preserve the current state.OutsideInsideEscapedAnything elseAnything elseQuoteQuoteBackslashAny byteWe start outside the string (O). Hover over or tap a byte to follow the transition from the state on its left to the one on its right.</p>
+<p>[</p>
+<p>&quot;</p>
+<p>6</p>
+<p>\</p>
+<p>&quot;</p>
+<p>&quot;</p>
+<p>,</p>
+<p>␣</p>
+<p>2</p>
+<p>8</p>
+<p>]</p>
+<p>Sequentially, this makes sense. But parallelizing this seems tricky because each thread depends on the state produced by the thread before it. We could have each thread wait for its left neighbor to resolve its string state, but this is neither parallel nor fun.</p>
+<p>The key observation is that there are only 3 possible incoming states, so each thread can afford to speculate and compute the outgoing state for its byte under all 3 possibilities. In doing so, we’ve traded a little redundant computation for the ability to process every byte independently.</p>
+<p>We can formally represent this by associating each byte $b$ with a transition function $f_b : S \to S$, where $S = \lbrace…</p>
+  </article>
+  <p class="source-link"><a href="http://chunkofcoal.com/posts/gpu-json/" rel="noreferrer">Continue reading at chunkofcoal.com →</a></p>
+  <p class="permalink">Permalink: <a href="https://espipj.github.io/hn-newspaper-site/story/2026-12-27/51075712.html">https://espipj.github.io/hn-newspaper-site/story/2026-12-27/51075712.html</a></p>
+</main>
+<footer>
+  <p><strong>EPUB:</strong> <a href="https://github.com/espipj/hn-newspaper-site/releases/tag/hn-daily-2026-12-27">Download the 2026-12-27 edition from GitHub Releases</a></p>
+  <p><a href="../../index.html">Today</a> · <a href="../../archive/index.html">All editions</a> · <a href="https://github.com/espipj/hn-newspaper">Source</a> · <a href="../../privacy.html">Privacy</a> · <a href="../../terms.html">Terms</a> · <a href="https://news.ycombinator.com">Hacker News</a></p>
+  <p class="small">Generated 27 Dec 2026, 22:42 UTC. No JavaScript, cookies or tracking.</p>
+</footer>
+</body>
+</html>

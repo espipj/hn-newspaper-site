@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://espipj.github.io/hn-newspaper-site/sitemap.xml
