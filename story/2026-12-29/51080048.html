@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>M4 Max on Linux: up to 2.8× the battery life · HN Daily · Tue 29 Dec 2026</title>
+  <meta name="description" content="Tue 29 Dec 2026 edition: Measured battery life of a 16-inch M4 Max MacBook Pro running Linux, before and after: 32% to 64% less power. Where the gains come from in plain English, plus a live changelog of the public Linux, Mesa and Omarchy work.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fffdf0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://espipj.github.io/hn-newspaper-site/story/2026-12-29/51080048.html">
+  <meta property="og:title" content="M4 Max on Linux: up to 2.8× the battery life · HN Daily · Tue 29 Dec 2026">
+  <meta property="og:description" content="Tue 29 Dec 2026 edition: Measured battery life of a 16-inch M4 Max MacBook Pro running Linux, before and after: 32% to 64% less power. Where the gains come from in plain English, plus a live changelog of the public Linux, Mesa and Omarchy work.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://espipj.github.io/hn-newspaper-site/story/2026-12-29/51080048.html">
+  <meta property="og:site_name" content="HN Daily">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23111'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23fffdf0'%3EHN%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to article</a>
+<header class="masthead">
+  <p class="eyebrow"><a href="../../index.html">HN Daily</a> / <a href="../../archive/2026-12-29/index.html">Tue 29 Dec 2026</a></p>
+  <h1>M4 Max on Linux: up to 2.8× the battery life</h1>
+  <p class="meta">axxzywastaken.github.io · 741 points · 372 comments · by cwaffles</p>
+  <nav aria-label="Story links">
+    <a href="../../archive/2026-12-29/index.html">Edition</a>
+    <a href="../../archive/index.html">Archive</a>
+    <a href="https://github.com/espipj/hn-newspaper-site/releases/tag/hn-daily-2026-12-29">EPUB</a>
+    <a href="https://axxzywastaken.github.io/aurora-feed/" rel="noreferrer">Original</a>
+    <a href="https://news.ycombinator.com/item?id=51080048" rel="noreferrer">HN discussion</a>
+  </nav>
+</header>
+<main id="main">
+  <p class="lede">Measured battery life of a 16-inch M4 Max MacBook Pro running Linux, before and after: 32% to 64% less power. Where the gains come from in plain English, plus a live changelog of the public Linux, Mesa and Omarchy work.</p>
+  
+  <article class="article-text">
+    <p>This is one 16-inch MacBook Pro, measured before and after 18 battery fixes to Linux, plus work on the graphics driver and the desktop. It now uses 32% to 64% less power, depending on what you are doing.</p>
+<p>Was it just the GPU driver? No. See where the gains come from.</p>
+<p>Battery life, before and after</p>
+<p>Battery hours Watts</p>
+<p>Hours show how long a full battery would last if you did only that one thing, calculated from the measured power draw. The screen was very dim (30 out of 1000), so expect less at higher brightness.</p>
+<p>Hours on a full battery. Longer is better. Power draw in watts. Shorter is better.</p>
+<p>Before After macOS, idle only</p>
+<p>Screen on, doing nothingThe desktop is just sitting there</p>
+<p>Before 28.5 h3.49 W</p>
+<p>After 41.9 h2.38 W</p>
+<p>macOS 20.8 h4.78 W</p>
+<p>1.5× longer32% less power</p>
+<p>32% less1.11 W saved</p>
+<p>Light desktop useWindows and menus updating</p>
+<p>Before 18.1 h5.50 W</p>
+<p>After 32.7 h3.04 W</p>
+<p>1.8× longer45% less power</p>
+<p>45% less2.46 W saved</p>
+<p>Video in a window1080p at 60 fps in a video player</p>
+<p>Before 11.3 h8.83 W</p>
+<p>After 31.6 h3.16 W</p>
+<p>2.8× longer64% less power</p>
+<p>64% less5.67 W saved</p>
+<p>Video in the browser1080p at 60 fps on a web page</p>
+<p>Before 11.7 h8.50 W</p>
+<p>After 28.0 h3.56 W</p>
+<p>2.4× longer58% less power</p>
+<p>58% less4.94 W saved</p>
+<p>Nonstop scrollingA page moving constantly at 120 fps</p>
+<p>Before 6.4 h15.50 W</p>
+<p>After 17.5 h5.71 W</p>
+<p>2.7× longer63% less power</p>
+<p>63% less9.79 W saved</p>
+<p>Exact measurements for each test</p>
+<p>Test Before Aftermedian Afterlowest Change Full battery Technical notes</p>
+<p>Screen on, doing nothingStatic idle3.49 W2.38 W2.34 W-32%-1.11 W28.5 → 41.9 hLinux 7.4 k304, bl=30</p>
+<p>Light desktop useActive desktop5.50 W3.04 W2.91 W-45%-2.46 W18.1 → 32.7 h60 Hz UI compositing, DCS 0 / SOC 0</p>
+<p>Video in a windowWindowed mpv 1080p608.83 W3.16 W3.07 W-64%-5.67 W11.3 → 31.6 hplane[45] NV12 hardware underlay, 0.6 GPU IRQ/s</p>
+<p>Video in the browserBrowser video 1080p608.50 W3.56 W3.31 W-58%-4.94 W11.7 → 28.0 hHelium, VP9, VA-API hardware decode, 120.7 GPU IRQ/s</p>
+<p>Nonstop scrolling120fps nonstop scroll15.50 W5.71 W5.64 W-63%-9.79 W6.4 → 17.5 hfps=120 long=0, host_gpu 31‰, DCS 0 / SOC 0, 483.1 GPU IRQ/s</p>
+<p>Half the idle power of macOS 2.38 W here, 4.78 W on macOS at matching screen brightness. The lowest reading, 2.34 W, is 51% below macOS.</p>
+<p>No speed given up Peak 3D performance is unchanged: 4962 in glmark2, 0% frame rate loss and 0 GPU faults.</p>
+<p>Deep sleep works The laptop can sleep fully, and the GPU restarts in 0.68 ms when it wakes up.</p>
+<p>Where do the gains actually come from?</p>
+<p>Not just the GPU driver. The savings come from four places: the display, idle hardware, the GPU and window manager, and the CPU with its background apps. For video in a window, a big part of the win was barely using the GPU at all.</p>
+<p>There is no exact percentage per layer, because the fixes work together. Where one was measured by itself, you will see its number.</p>
+<p>Display and screen</p>
+<p>The part of the chip that sends the picture to the screen, and the mini-LED lights behind it.</p>
+<p>The display hardware now handles still pictures and video by itself, so the GPU can stay asleep.</p>
+<p>Still pictures cost less. When nothing moves, the display repeats the last picture on its own, at a slower 24 times a second.</p>
+<p>Video in a window skips the GPU. The GPU used to redraw every video frame. Now the display hardware resizes the video and shows it directly.</p>
+<p>Small changes stay small. A tiny update on screen no longer sets off a full round of backlight adjustments.</p>
+<p>An empty HDMI port can be switched off. It still notices when you plug something in.</p>
+<p>Technical details: drm/apple</p>
+<p>FW27 idle cache (state=4): locks static frames into 24 Hz hardware standing-frame replay with zero GPU wakes.</p>
+<p>plane[45] hardware underlay (#7426): linear NV12/P010 scaled in hardware beneath an AR24/AB4H primary plane (48/48 KUnit PASS).</p>
+<p>300 ms BLM settle and FB_DAMAGE_CLIPS (#7637): decoupled mini-LED settle skips 9-swap synthetic re-settles on compact sub-zone edits (&lt;= 128×64, &lt;= 3072 px).</p>
+<p>Opt-in t6041_ext_idle_hdmi_rail (#7628): gates the unplugged DP2HDMI converter rail for -150.5 mW while keeping the hotplug IRQ live.</p>
+<p>GPU wake-ups per second, video in a windowfrom 242 → 0.6-99.8%</p>
+<p>Extra GPU and big-core power, same videofrom 1.93 → 0.07 W-1.86 W</p>
+<p>Empty HDMI portfrom 150.5 → 0 mW-150.5 mW</p>
+<p>Idle hardware</p>
+<p>The SSD, Wi-Fi and SD card connections, and the parts of the chip you are not using.</p>
+<p>Parts that nobody is using now switch off, where before they sat waiting with the power on.</p>
+<p>Connections save power from startup. The links to the SSD and other devices used to need one sleep and wake before their power saving began.</p>
+<p>Eight unused blocks of the chip are fully off. They were only paused before, which still uses some power.</p>
+<p>The SD card reader sleeps when it is not in use.</p>
+<p>The speaker amplifier shuts down cleanly when it is done.</p>
+<p>Technical details: pcie, pmgr, nvme, sdhci</p>
+<p>Cold-boot T6041 axi2af gating (#7632, #7634): enables PCIe and NVMe fabric auto-gating from boot rather than waiting for a suspend cycle.</p>
+<p>8 unused boot-CLKGATE→PWRGATE domains (#7633): safely lowers audited idle PMGR domains on T6041 (52/52 KUnit PASS).</p>
+<p>GL9755 SDXC D0 → D3hot: runtime-suspends the card reader (-0.19 W).</p>
+<p>SN012776 amplifier (#7631): completes the amp shutdown-dance cleanly.</p>
+<p>SD card reader asleep0.19 W saved</p>
+<p>Unused chip blocks powered off8</p>
+<p>GPU driver and window manager</p>
+<p>The driver runs the graphics processor. The window manager draws your desktop with it.</p>
+<p>This is the GPU driver part, plus the desktop itself. The GPU has less to draw and stays in a low gear when the work is light.</p>
+<p>Speed matches the work. Light jobs like scrolling run at low voltage. Games and heavy 3D still get full speed.</p>
+<p>Each frame is drawn once, not nine times. A blur bug made the window manager go over every scrolling frame in nine passes. Fixing that one bug saved 1.0 W.</p>
+<p>Less is redrawn. The desktop skips blending work in places where a window is solid.</p>
+<p>Technical details: drm/aurora, Mesa, Hyprland</p>
+<p>Continuous and graded CLPC effort: smooth schedutil GPU effort plus stepped T6041 DCS 0 / SOC 0 decay cut light-load voltage while keeping the q=3 peak hold intact. host_gpu on scroll: 103‰ → 31‰.</p>
+<p>Hyprland layer xray blur fix (omarchy-pkgs#6340): fixed a missing hasValue() on layer xray rules, cutting compositor passes 9 → 1 per frame (22× less GPU time, host_gpu 103‰ → 30‰, -1.0 W on scroll).</p>
+<p>ABI-safe Hyprland 23.10 (0 header changes): 32 px TBDR damage snap, opaque rounded interior blend skip, 0 Hz idle timers, and paused underlay demotion.</p>
+<p>Tried and dropped, LINEAR RGB underlay: uncompressed full-window scroll surfaces added +0.65 W of DRAM bandwidth and broke dp3/sRGB color parity.</p>
+<p>Drawing passes per framefrom 9 → 1</p>
+<p>How busy the GPU is while scrollingfrom 10.3 → 3.1%-70%</p>
+<p>Peak 3D score (glmark2)49620% loss</p>
+<p>CPU and background apps</p>
+<p>What the processor does while you are not asking it to do anything.</p>
+<p>Small background chores now stay on the small, efficient cores, so the big cores can sleep.</p>
+<p>Chores go to the efficient cores. Routine system work no longer wakes a big core for a tiny job.</p>
+<p>Big cores stay asleep. Leftover timers used to disturb them. Those are now cancelled first.</p>
+<p>Background apps stop checking in. Search and settings helpers now wait until something actually happens.</p>
+<p>The memory link rests at its lowest speed when the laptop is idle.</p>
+<p>Technical details: cpufreq, EAS, CLPC, userspace</p>
+<p>Cluster-park verify_timer and deferred unpark (#7641): cancels stale DVFS timers before idle-park gates so P-clusters sleep cleanly across WFI/retention windows.</p>
+<p>E-core steering (#7638–#7640): routes apple-aic IRQs, psimon RT workers (kthread_affine_preferred), and zero-util EAS wakes away from idle big cores.</p>
+<p>T6041 CLPC min_freq → DCS 0 (#7645): lowers the idle memory-fabric floor from DCS 2 to DCS 0 while preserving peak boost and BORE 7.0.2 interactive latency.</p>
+<p>0 Hz idle daemons and unbound workqueues: restored workqueue/cpumask=3fff on drm_aurora and silenced idle polling in ane-spotlightd (ane-apps#1) and aurora-settingsd.</p>
+<p>Background app wake-ups at idle, per secondfrom 8.7 → 0.0</p>
+<p>Idle speed step of the memory linkfrom 2 → 0lowest</p>
+<p>What still uses power</p>
+<p>Total Extra vs idle</p>
+<p>The laptop has built-in power sensors with names like PSVR. Here is what they measure after the fixes, in plain words. Choose a part to follow it through each test.</p>
+<p>Numbers in the bars are watts. The parts add up to a little more than the battery figure because each one is measured by its own sensor. Light desktop use is not shown because it has no full set of sensor readings.</p>
+<p>Screen on, doing nothing</p>
+<p>0.630.00</p>
+<p>0.370.00</p>
+<p>0.510.00</p>
+<p>0.720.00</p>
+<p>0.340.00</p>
+<p>0.090.00</p>
+<p>Starting point for the rows below</p>
+<p>2.38 W0.00 Wfrom battery</p>
+<p>Video in a window</p>
+<p>0.700.07</p>
+<p>0.530.16</p>
+<p>0.700.19</p>
+<p>1.350.63</p>
+<p>0.630.29</p>
+<p>0.100.01</p>
+<p>3.16 W+0.78 Wfrom battery</p>
+<p>Video in the browser</p>
+<p>1.090.46</p>
+<p>0.500.13</p>
+<p>0.660.15</p>
+<p>0.990.27</p>
+<p>0.480.14</p>
+<p>0.100.01</p>
+<p>3.56 W+1.18 Wfrom battery</p>
+<p>Nonstop scrolling</p>
+<p>1.751.12</p>
+<p>0.700.33</p>
+<p>1.030.52</p>
+<p>1.981.26</p>
+<p>0.640.30</p>
+<p>0.140.05</p>
+<p>5.71 W+3.33 Wfrom battery</p>
+<p>All sensor readings, with their technical names</p>
+<p>What is measured Doing nothingstatic idle Video, windowmpv 1080p60 Video, browser1080p60 Scrolling120 fps</p>
+<p>Battery, beforePower leaving the battery before this work3.49 W0.00 W8.83 W+5.34 W8.50 W+5.01 W15.50 W+12.01 W</p>
+<p>Battery, afterPower leaving the battery now. power_now2.38 W0.00 W3.16 W+0.78 W3.56 W+1.18 W5.71 W+3.33 W</p>
+<p>ChangeAfter compared with before-32%-64%-58%-63%</p>
+<p>Whole laptopMeasured on the main board. PSTR2.62 W0.00 W3.16 W+0.54 W3.50 W+0.88 W5.90 W+3.28 W</p>
+<p>Whole M4 Max chipCPU, GPU and everything else on it. PHPC1.00 W0.00 W1.23 W+0.23 W1.59 W+0.59 W2.45 W+1.45 W</p>
+<p>GPU &amp; big CPU coresPart of the chip total. PSVR0.63 W0.00 W0.70 W+0.07 W1.09 W+0.46 W1.75 W+1.12 W</p>
+<p>Screen electronics + memoryMain 3.8 V supply: panel TCON and RAM. PMVC1.23 W0.00 W2.05 W+0.82 W1.65 W+0.42 W3.01 W+1.78 W</p>
+<p>MemoryPart of the 3.8 V total. PPMC + PPSC0.51 W0.00 W0.70 W+0.19 W0.66 W+0.15 W1.03 W+0.52 W</p>
+<p>Screen backlightMini-LED, bl=30/1000, local dimming. PDBR0.34 W0.00 W0.63 W+0.29 W0.48 W+0.14 W0.64 W+0.30 W</p>
+<p>USB &amp; keyboard5 V supply, keyboard light off. P5SR0.09 W0.00 W0.10 W+0.01 W0.10 W+0.01 W0.14 W+0.05 W</p>
+<p>GPU wake-upsHow often the GPU interrupts the CPU each second. 28a600000.mailbox-recv0.0 /s0.6 /s120.7 /s483.1 /s</p>
+<p>At idle, the screen is now the biggest cost</p>
+<p>With the screen off but the laptop awake and on Wi-Fi, everything together uses 1.05 W. Turning the screen on adds about 1.35 W. That is more than half of the 2.38 W total, so there is little left to save without a dimmer or slower screen.</p>
+<p>Technical details</p>
+<p>DPMS off, awake, Wi-Fi connected: 1.05 W. Lighting the 3456×2234 mini-LED panel adds ~1.35 W across PMVC panel timing electronics, PDBR backlight zones and the 24 Hz DCP pipeline. Measured idle (2.38 W median, 2.34 W lowest) sits right at that lit-panel floor.</p>
+<p>Video in a window barely wakes the GPU</p>
+<p>The GPU used to wake up 242 times a second to copy each video frame into its window. Now the window has a see-through hole and the display hardware shows the video behind it. The GPU wakes 0.6 times a second.</p>
+<p>Technical details</p>
+<p>Composited 1080p60 playback cost +1.93 W on PSVR (8.83 W total).…</p>
+  </article>
+  <p class="source-link"><a href="https://axxzywastaken.github.io/aurora-feed/" rel="noreferrer">Continue reading at axxzywastaken.github.io →</a></p>
+  <p class="permalink">Permalink: <a href="https://espipj.github.io/hn-newspaper-site/story/2026-12-29/51080048.html">https://espipj.github.io/hn-newspaper-site/story/2026-12-29/51080048.html</a></p>
+</main>
+<footer>
+  <p><strong>EPUB:</strong> <a href="https://github.com/espipj/hn-newspaper-site/releases/tag/hn-daily-2026-12-29">Download the 2026-12-29 edition from GitHub Releases</a></p>
+  <p><a href="../../index.html">Today</a> · <a href="../../archive/index.html">All editions</a> · <a href="https://github.com/espipj/hn-newspaper">Source</a> · <a href="../../privacy.html">Privacy</a> · <a href="../../terms.html">Terms</a> · <a href="https://news.ycombinator.com">Hacker News</a></p>
+  <p class="small">Generated 29 Dec 2026, 02:07 UTC. No JavaScript, cookies or tracking.</p>
+</footer>
+</body>
+</html>
