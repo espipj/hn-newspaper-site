@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claymation with Three.js · HN Daily · Wed 30 Dec 2026</title>
+  <meta name="description" content="Wed 30 Dec 2026 edition: Draw something and it comes alive in clay. A stop-motion clay kit for three.js, with a skill for your coding agent. - fournarin/claymation">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fffdf0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://espipj.github.io/hn-newspaper-site/story/2026-12-30/51090336.html">
+  <meta property="og:title" content="Claymation with Three.js · HN Daily · Wed 30 Dec 2026">
+  <meta property="og:description" content="Wed 30 Dec 2026 edition: Draw something and it comes alive in clay. A stop-motion clay kit for three.js, with a skill for your coding agent. - fournarin/claymation">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://espipj.github.io/hn-newspaper-site/story/2026-12-30/51090336.html">
+  <meta property="og:site_name" content="HN Daily">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23111'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23fffdf0'%3EHN%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to article</a>
+<header class="masthead">
+  <p class="eyebrow"><a href="../../index.html">HN Daily</a> / <a href="../../archive/2026-12-30/index.html">Wed 30 Dec 2026</a></p>
+  <h1>Claymation with Three.js</h1>
+  <p class="meta">github.com · 951 points · 156 comments · by _doctor_love</p>
+  <nav aria-label="Story links">
+    <a href="../../archive/2026-12-30/index.html">Edition</a>
+    <a href="../../archive/index.html">Archive</a>
+    <a href="https://github.com/espipj/hn-newspaper-site/releases/tag/hn-daily-2026-12-30">EPUB</a>
+    <a href="https://github.com/fournarin/claymation" rel="noreferrer">Original</a>
+    <a href="https://news.ycombinator.com/item?id=51090336" rel="noreferrer">HN discussion</a>
+  </nav>
+</header>
+<main id="main">
+  <p class="lede">Draw something and it comes alive in clay. A stop-motion clay kit for three.js, with a skill for your coding agent. - fournarin/claymation</p>
+  
+  <article class="article-text">
+    <p>简体中文 · 日本語 · 한국어 · Español</p>
+<p>A clay kit for three.js and your coding agent. Draw something and it comes alive. Describe a scene and it becomes a film.</p>
+<p>Shared by Three.js, on the Codrops Discover page, and built by 36 people.</p>
+<p>Draw your own in the browser Nothing to install, nothing uploaded, and it works on a phone, so hand it to a child. Stick on clay eyes, a hat or a moustache, put your creature in a clay pond, on a floating island or beside your own words, and keep the film or send it as a link. Then show us what came out, the ugly ones too. With a class or children at home, there is a one page activity.</p>
+<p>Look what people made</p>
+<p>All 101 things an adventurer can carry in Loot, and a candlelit film about where they came from Clay Loot by raulonastool</p>
+<p>And two to watch: a runner, a sunny cemetery and two goofy zombies in Just out for a jog by jhic, and a tiny baker at work in A fox opens the bakery by DEXTUNE.</p>
+<p>See them all and press 👍 Like under your favourites. The page puts the most liked first. Send yours.</p>
+<p>Made something with claymation? We love showing it off, so it may turn up on Made by you with your name and a link back. Rather not? Tell us and we&#39;ll take it down.</p>
+<p>What it is</p>
+<p>claymation is a clay kit for three.js, with a skill that teaches your coding agent to use it. Describe a scene, and the agent sculpts it, lights it, animates it twelve poses a second and renders the video. Every shape is made in code, with no downloaded models and no video AI.</p>
+<p>Good for launch loops, page heroes, greetings, title letters and small games.</p>
+<p>npx skills add fournarin/claymation</p>
+<p>It works in Claude Code, Codex, Cursor and many others. You need Node 22.20 or newer, and ffmpeg for video. Then ask for something:</p>
+<p>A clay cat asleep on a windowsill while rain runs down the glass, as a 6 second loop.</p>
+<p>The agent looks at stills of its own work and fixes what&#39;s off. On an M1 Max each one takes about half a second. Installed the skill a while ago? npx skills update makes it that quick.</p>
+<p>In our test runs a scene took an agent 3 to 21 minutes. Those runs are all published, misses included.</p>
+<p>Four scenes that ship with it</p>
+<p>We polished these by hand over many rounds. The films page also has the ones made from a single sentence, labelled with how long each took.</p>
+<p>Without an agent</p>
+<p>Edit a scene in the playground and step through it frame by frame, or use the kit from npm:</p>
+<p>npm install claymation three@0.162.0</p>
+<p>// bunny.js export const meta = { seconds: 2, light: &#39;studio&#39;, set: { backdrop: 0xf3c871 }, lens: { vignette: 0, blur: 0 } };</p>
+<p>export function build({ kit, scene, camera, aspect }) { const { sd, op, piece, eye } = kit; kit.frame(camera, aspect, { target: [0, 0.82, 0], dir: [0.12, 0.3, 1], width: 2.3, height: 2.3 });</p>
+<p>// kit.sd has the shapes and kit.op joins them. A piece is a shape, the box it fits in (two corners) and a colour. const ear = (side) =&gt; sd.capsule([side * 0.15, 0.75, 0], [side * 0.22, 1.22, 0], 0.1, 0.075); const body = op.blend(0.08, sd.ellipsoid(0, 0.42, 0, 0.42, 0.42, 0.36), ear(-1), ear(1)); const bunny = piece(body, [-0.6, -0.1, -0.5, 0.6, 1.4, 0.5], 0xf58aa5, { material: { hand: 1 } }); scene.add(bunny);</p>
+<p>for (const side of [-1, 1]) { const e = eye(0.09); e.position.set(side * 0.13, 0.54, 0.33); e.rotation.x = -0.3; bunny.add(e); } const nose = piece(sd.sphere(0, 0, 0, 0.05), [-0.1, -0.1, -0.1, 0.1, 0.1, 0.1], 0xd8435f); nose.position.set(0, 0.42, 0.37); bunny.add(nose);</p>
+<p>// Called twelve times a second with the time in seconds. return { update(t) { const h = kit.hop(t, 1, 0.35); // one hop a second, 0.35 high bunny.position.y = h.y; kit.squash(bunny, h.s); bunny.rotation.z = 0.08 * Math.sin(Math.PI * t); }, }; }</p>
+<p>npx claymation bunny.js --mp4 # or --webp, --gif, --still 0.5 --size 4k, --glb for Blender</p>
+<p>The command line needs three.js 0.162. In a page of your own, newer releases work too.</p>
+<p>From a clone of this repo, --watch draws the still again every time you save. It comes to npm with the next release.</p>
+<p>npm run setup # once node skills/claymation/scripts/render.mjs bunny.js --still 0.5 --watch</p>
+<p>npm 12 skips the install scripts of packages you haven&#39;t approved, so gl is left unbuilt and the render stops with &quot;Could not locate the bindings file&quot;. Approve it once and build it:</p>
+<p>npm install-scripts approve gl npm rebuild gl</p>
+<p>On a web page</p>
+<p>The same files play live. This puts the balloon island into a page (see one):</p>
+<p>&lt;script type=&quot;importmap&quot;&gt;{ &quot;imports&quot;: { &quot;three&quot;: &quot;https://cdn.jsdelivr.net/npm/three@0.162.0/build/three.module.min.js&quot;, &quot;three/addons/&quot;: &quot;https://cdn.jsdelivr.net/npm/three@0.162.0/examples/jsm/&quot; } }&lt;/script&gt; &lt;canvas id=&quot;hero&quot; style=&quot;display: block; background: #9fd3ea; width: 100%; aspect-ratio: 16 / 9&quot;&gt;&lt;/canvas&gt; &lt;script type=&quot;module&quot;&gt; const kit = &#39;https://cdn.jsdelivr.net/npm/claymation@1.7.0/skills/claymation/assets/&#39;; const { mountStage } = await import(kit + &#39;stage/stage.js&#39;); await mountStage({ scene: kit + &#39;scenes/balloon-hill.js&#39;, canvas: document.querySelector(&#39;#hero&#39;), clear: true }); &lt;/script&gt;</p>
+<p>It downloads about 240 KB, three.js included, and sculpts the island in the browser. clear leaves the paper out, so the island floats on any colour of yours. The canvas keeps its size, plays while it is on screen, and holds still for people who ask for less motion.</p>
+<p>With a bundler, npm install claymation three and import it. In React:</p>
+<p>import { useEffect, useRef } from &#39;react&#39;; import { mountStage } from &#39;claymation/mount&#39;; import * as island from &#39;claymation/scenes/balloon-hill.js&#39;;</p>
+<p>export function Clay({ scene = island }) { const box = useRef(null); useEffect(() =&gt; { const canvas = box.current.appendChild(document.createElement(&#39;canvas&#39;)); canvas.style.cssText = &#39;display: block; width: 100%; height: 100%&#39;; const stage = mountStage({ scene, canvas, clear: true }); return () =&gt; { canvas.remove(); stage.then((s) =&gt; s.dispose()); }; }, [scene]); return &lt;div ref={box} style={{ aspectRatio: &#39;16 / 9&#39; }} /&gt;; }</p>
+<p>Using the kit in your own code covers Vue and Svelte, clay letters and logos, drawings and stickers, and exporting.</p>
+<p>What makes it look like clay</p>
+<p>Smooth shapes come first. Then they are pressed: lumps, thumb dents, joins that melt together. Then come the waxy surface with its finger marks, a warm lamp over a paper backdrop, and a macro lens that makes it all look a hand&#39;s width tall. Poses change twelve times a second, and the surface shifts a little each time, as if somebody had touched it.</p>
+<p>Why not a video model?</p>
+<p>claymation AI video</p>
+<p>Change one thing Edit a line. The rest stays put. Prompt again.</p>
+<p>Loop The first and last pose are the same. Often jumps.</p>
+<p>On a web page Runs live and reacts. A video file.</p>
+<p>A video model is still the better choice for a crowd, a real face or a camera flying through a city. This is for small sets and a few characters, seen close.</p>
+<p>Limits</p>
+<p>Your agent makes its films without a browser or a screen, and three.js 0.162 is the last release that can do that on any machine. In a page of your own, newer releases work too, up to 0.188 when we last looked. The clay is sculpted on the spot, so a detailed scene can take a few seconds before its first frame. Hands and human faces are hard to do well.</p>
+<p>Come and help</p>
+<p>Who is who, and what they did</p>
+<p>fournarin: Started it</p>
+<p>flaviomartil: Pad Hop sounds, rainy light, nodding creatures, Indonesian gift page, a lesson for ages 12+ #13 #14 #91 #100 #131</p>
+<p>Song-d-s: Pad Hop tells you your best score right #48</p>
+<p>MalcolmChen97: A wrong light says so instead of a black picture #57</p>
+<p>yuvvalhushcoder: The page you get for a wrong link #61</p>
+<p>humoge7502: A missing scene file gets one clear line #69</p>
+<p>jay23606: Home and End keys in the playground #71</p>
+<p>devkappiushon: Wrote down everything a creature can do #73</p>
+<p>AbdulJAbbarMahar: How to put the island on a Vue page #76</p>
+<p>VSK-18: Mute stays muted, and a double click puts the playground divider back #78 #83</p>
+<p>hansliu-dev: One frame back or forward in the playground #80</p>
+<p>samccone: Clay is made many times faster #84</p>
+<p>webdevsamran: Keys 1 to 8 pick the clay colour on the front page #92</p>
+<p>judelahage: A clay film in one lesson, for a classroom #95</p>
+<p>MikeFTV: Draw one for me knows a dinosaur #99</p>
+<p>volkan-creator: P pauses Pad Hop, creatures left alone yawn, a new-best chime, a head shake for no, a pause button for touch screens, a playground console that stays open, and browser tests on Windows #113 #114 #154 #155 #160 #165 #167 #216</p>
+<p>sarthakshetty94: A misspelt option gets the right one suggested #116</p>
+<p>zeyadsleem: Esc closes the sticker box #117</p>
+<p>CabbageCannon: Space plays the playground, comma and full stop step a frame #119</p>
+<p>ruchipotamsetti: A candle light, low and warm with long shadows, and @ % = clay letters #121 #236</p>
+<p>arry043: A Clear button for the playground console, and a turtle to draw #127 #230</p>
+<p>AyushX1602: How to put the island on a Svelte page #132</p>
+<p>wooruang: A shared film says hello in Korean #138</p>
+<p>rohith200589: Clay letters can spell $ € £ ¥, Pad Hop pauses when the tab is hidden, and creatures can cheer #139 #166 #232</p>
+<p>rickyjohndeluna-sys: The bouncing ball and the little rocket, two scenes to try in the playground #156 #177</p>
+<p>StarAtNyte: Make clay from a picture, by measuring it, and thick or thin lines for your drawings #161 #175</p>
+<p>73anthonyL: The playground buttons name their keyboard shortcuts #162</p>
+<p>pkray2012: The command line answers --version and -h #164</p>
+<p>lschiaffino: A snow light, so white clay stays white #170</p>
+<p>Dev-priyaa: &quot;Keep it&quot; works with storage blocked #176</p>
+<p>wrvnnull: The Undo button says how to undo from the keyboard #193</p>
+<p>AtharvVhanalkar: A whale and a penguin for &quot;Draw one for me&quot; #196 #200</p>
+<p>Juste012: A creature can shiver #215</p>
+<p>Himanshu-0FFicial: An underwater light, number keys in the colour tooltips, a snail to draw, and Italian gift cards #198 #227 #228 #231</p>
+<p>bitboxx: The sea waves can run on the GPU, and fast clay if you ask for it #219 #225</p>
+<p>imanhaikal: Pad Hop runs with storage blocked #65</p>
+<p>Got an idea, or something you&#39;d love to make? Go for it. A scene, a game, a new trick for the kit, something we&#39;d never think of. It doesn&#39;t have to be on a list and you don&#39;t have to ask first, just send a pull request.</p>
+<p>Once it&#39;s merged you&#39;re in the photo too, as a clay creature with something from what you did. The grey lump is keeping your place. No idea yet? Pick something small.</p>
+<p>Some of it needs no setup at all, like a translation. The rest is in CONTRIBUTING.md. Not sure about something, or want to talk an idea over? Ask here.</p>
+<p>Every change is in the changelog, and finished versions are under releases. MIT licence.</p>
+  </article>
+  <p class="source-link"><a href="https://github.com/fournarin/claymation" rel="noreferrer">Continue reading at github.com →</a></p>
+  <p class="permalink">Permalink: <a href="https://espipj.github.io/hn-newspaper-site/story/2026-12-30/51090336.html">https://espipj.github.io/hn-newspaper-site/story/2026-12-30/51090336.html</a></p>
+</main>
+<footer>
+  <p><strong>EPUB:</strong> <a href="https://github.com/espipj/hn-newspaper-site/releases/tag/hn-daily-2026-12-30">Download the 2026-12-30 edition from GitHub Releases</a></p>
+  <p><a href="../../index.html">Today</a> · <a href="../../archive/index.html">All editions</a> · <a href="https://github.com/espipj/hn-newspaper">Source</a> · <a href="../../privacy.html">Privacy</a> · <a href="../../terms.html">Terms</a> · <a href="https://news.ycombinator.com">Hacker News</a></p>
+  <p class="small">Generated 30 Dec 2026, 00:00 UTC. No JavaScript, cookies or tracking.</p>
+</footer>
+</body>
+</html>
