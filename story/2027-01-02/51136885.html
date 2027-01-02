@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>River-1-Base: 2.66T-parameter open-weight model · HN Daily · Sat 2 Jan 2027</title>
+  <meta name="description" content="Sat 2 Jan 2027 edition: River-1-Base is a 2.66T-parameter open-weight foundation model (52.8B active, 50.4× sparsity, native 1M context) pretrained on 15.42T tokens across 2,304 NVIDIA GB300 GPUs at 57.3% MFU and 97.7% 24h goodput.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fffdf0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://espipj.github.io/hn-newspaper-site/story/2027-01-02/51136885.html">
+  <meta property="og:title" content="River-1-Base: 2.66T-parameter open-weight model · HN Daily · Sat 2 Jan 2027">
+  <meta property="og:description" content="Sat 2 Jan 2027 edition: River-1-Base is a 2.66T-parameter open-weight foundation model (52.8B active, 50.4× sparsity, native 1M context) pretrained on 15.42T tokens across 2,304 NVIDIA GB300 GPUs at 57.3% MFU and 97.7% 24h goodput.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://espipj.github.io/hn-newspaper-site/story/2027-01-02/51136885.html">
+  <meta property="og:site_name" content="HN Daily">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23111'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23fffdf0'%3EHN%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to article</a>
+<header class="masthead">
+  <p class="eyebrow"><a href="../../index.html">HN Daily</a> / <a href="../../archive/2027-01-02/index.html">Sat 2 Jan 2027</a></p>
+  <h1>River-1-Base: 2.66T-parameter open-weight model</h1>
+  <p class="meta">river.ai · 1072 points · 263 comments · by jasondavies</p>
+  <nav aria-label="Story links">
+    <a href="../../archive/2027-01-02/index.html">Edition</a>
+    <a href="../../archive/index.html">Archive</a>
+    <a href="https://github.com/espipj/hn-newspaper-site/releases/tag/hn-daily-2027-01-02">EPUB</a>
+    <a href="https://river.ai/river-1-base" rel="noreferrer">Original</a>
+    <a href="https://news.ycombinator.com/item?id=51136885" rel="noreferrer">HN discussion</a>
+  </nav>
+</header>
+<main id="main">
+  <p class="lede">River-1-Base is a 2.66T-parameter open-weight foundation model (52.8B active, 50.4× sparsity, native 1M context) pretrained on 15.42T tokens across 2,304 NVIDIA GB300 GPUs at 57.3% MFU and 97.7% 24h goodput.</p>
+  
+  <article class="article-text">
+    <p>Training a 50×-Sparse Model at 57% MFU</p>
+<p>Making frontier open-weight models practical comes down to two numbers that multiply together during pretraining:</p>
+<p>Sample Efficiency</p>
+<p>Learning more per token</p>
+<p>Dense and moderately sparse models usually need 30+ trillion tokens to reach frontier coding and reasoning quality. Scaling total parameter capacity up while keeping active compute fixed lets the model learn much faster per token.</p>
+<p>Hardware Efficiency</p>
+<p>MFU × goodput at high sparsity</p>
+<p>Public open-weight MoEs sit between 10× and 35× sparsity. Pushing sparsity higher shrinks per-expert matrix multiplies and increases all-to-all dispatch traffic, which normally drags GPU utilization down to 20%–35% MFU.</p>
+<p>With River-1-Base, we set out to maximize both efficiencies at once. Every transformer layer routes across 1,536 fine-grained experts with only 16 active per token, paired with Engram conditional memory, reaching 2.66T total parameters at 52.8B active per token (50.4× sparsity), the highest sparsity of any public autoregressive foundation model.</p>
+<p>Even at 50× sparsity, our Rust and CUDA pretraining stack sustained 57% MFU and 97.7% rolling 24-hour goodput across 2,304 NVIDIA GB300 GPUs, more than double the MFU of prior open MoE runs on Blackwell racks. Trained on 15.42 trillion tokens (half the compute of 33T-token DeepSeek-V4-Pro-Base and an estimated 7×–13× less than Kimi K3.1 Pro), River-1-Base reaches the lowest held-out code and scientific loss of any open model we tested.</p>
+<p>Extreme cost efficiency. Combining 50× sample efficiency with 57% MFU and high goodput makes frontier pretraining dramatically more affordable: the entire run consumed roughly 1.38M GB300 GPU-hours, or ~$7.5M all-in at an example $5.45/hr market rate (~$6M at steady-state speed). Cost efficiency is paramount for us because we want River AI to be a profitable company that can power the broad diffusion of user-owned AI models.</p>
+<p>A 4-person team at River built the entire project in roughly 60 days: running dozens of architecture ablations, writing our Rust and CUDA training engine and collective library from scratch, calibrating zero-shot μP scaling rules, curating the training curriculum, and executing the full GB300 run.</p>
+<p>Sparsity Across Public Autoregressive Open-Weight MoE Models</p>
+<p>Primary-source specifications from released config.json files and technical reports.</p>
+<p>Model Total / Active Total : Active Routed Experts / Layer Dense Layers Published MFU</p>
+<p>River-1-Base 2.66T / 52.8B 50.4× 1,536 (top-16 · 96:1) 0 / 62 57.3% (GB300)</p>
+<p>DeepSeek-V4.1 Flash 749B / 16B 46.8× (34.5× neural) 384 (top-6 · 64:1) 0 / 40 —</p>
+<p>Inkling-2-Small 594B / 17B 34.9× 384 (top-8 · 48:1) 0 / 48 —</p>
+<p>DeepSeek-V4 Pro 1.60T / 49B 32.7× 384 (top-6 · 64:1) 0 / 61 —</p>
+<p>Kimi K3.1 Pro 2.78T / 104B 26.9× 896 (top-16 · 56:1) 1 / 93 —</p>
+<p>Qwen3.8-Max (2.4T-A95B) 2.40T / 95B 25.3× 512 (top-10 · 51:1) 0 / 92 —</p>
+<p>Marin Mochi 535B-A23B 535B / 22.8B 23.5× 384 (top-8 · 48:1) 0 / 48 21%–24% (GB200)</p>
+<p>Muse Spark Open 816B / 42B 19.4× 256 (top-8 · 32:1) 0 / 62 —</p>
+<p>Qwen4-35B-A3B 55.5B / 3B 18.5× (11.7× neural) 256 (top-8 · 32:1) 0 / 40 —</p>
+<p>DeepSeek-V3 671B / 37B 18.1× 256 (top-8 · 32:1) 3 / 61 ~35% est. (H800)</p>
+<p>Nemotron 3 Ultra 550B / 55B 10.0× 512 (top-22 · 23:1) 0 / 48 MoE —</p>
+<p>We are releasing the complete open weights of River-1-Base on Hugging Face under a permissive license requiring only that downstream models keep “River” in their name. Teams ready to specialize open weights on their own data, tools, and domain rewards can collaborate with us on post-training using the River API.</p>
+<p>Model Architecture: 2.66T Capacity at 52.8B Active Compute</p>
+<p>River-1-Base separates model capacity from per-token compute and KV-cache size. All 62 layers use the same sparse Latent MoE block over a 4-stream residual highway, pairing a 3:1 mix of local and global attention with 235B parameters of Engram conditional memory.</p>
+<p>Architecture of River-1-Base: 62 Latent MoE layers (H = 8,192), 4-stream Doubly-Stochastic Hyper-Connections (DS-mHC), 3:1 local GQA and global Projected MLA (576 B/token FP8 KV cache), and 234.7B Engram conditional memory tables at Layers 1 and 30.</p>
+<p>River-1-Base Architectural Specification</p>
+<p>Verified tensor dimensions and parameter accounting across the 4.96 TiB (254-shard) checkpoint export.</p>
+<p>Component Configuration Total Params Active / Token</p>
+<p>Complete Checkpoint 62 Latent MoE layers · H = 8,192 · native 1,048,576 context 2,661.50B 52.80B52.80B is the standard non-embedding matmul scaling count (6 × 52.80B = 316.8 GFLOP/token). Including gated norms, gates, and short convolutions yields 53.10B non-embedding active parameters, or 54.15B including the untied 128,256-vocab LM head.</p>
+<p>Routed Latent MoE All 62 layers · 8,192 → 4,096 bottleneck · 1,536 SwiGLU experts (dff = 2,048), top-16 2,401.53B 29.91B</p>
+<p>Shared Experts 2 full-width SwiGLU experts per layer (dff = 4,096 across all 62 layers) 12.48B 12.48B</p>
+<p>Local Attention (46×) Sliding-window GQA (W = 2,048) · 64 Q / 16 KV heads (dh = 128) · half-RoPE + XSA 7.72B 7.72B</p>
+<p>Global Attention (16×) Projected MLA (dc = 512, 32 logical KV heads) · NoPE + Clipped 10th-root SSMax + XSA 2.28B 2.28B</p>
+<p>Engram Memory (L1, L30) 2-, 3-, and 4-gram prime-hash tables (2 × 733.3M rows × 160 dims) + wkv projections · smooth gate 234.98B 0.31B</p>
+<p>Residual, Norms &amp; Vocab 4-stream DS-mHC (20-step Sinkhorn) · rank-128 Gated RMSNorm · k = 4 short convs · V = 128,256 2.50B 0.40B + head</p>
+<p>All-Layer Latent MoE with Loss-Free Routing</p>
+<p>All 62 layers use the same sparse Latent MoE block with zero dense layers, keeping the architecture uniform from input to output. The router reads the full 8,192-dim state to pick the top 16 of 1,536 SwiGLU experts, while a separate projection compresses the token into a 4,096-dim latent space for expert execution before projecting back and adding two shared experts. Running experts in half-width latent space cuts NVLink dispatch traffic in half.</p>
+<p>Auxiliary load-balancing losses degrade language-modeling quality when expert counts pass a thousand. River-1-Base trains with zero auxiliary loss, updating expert selection biases after each step from a global FP32 load histogram while keeping Layer 0’s router in full FP32 to prevent BF16 tie-breaking skew.</p>
+<p>3:1 Hybrid Attention and Native 1M Context</p>
+<p>River-1-Base alternates three local sliding-window GQA layers (W = 2,048) with one global full-context layer every fourth block plus the final layer (16 global layers total). Local layers bound long-context compute and KV memory, while global layers carry full trajectory state.</p>
+<p>Every global layer uses Projected Multi-Head Latent Attention (MLA)[1] over a shared 512-dim latent vector. In FP8 serving, each global layer caches just 576 bytes per token (512 B latent + 64 B FP16 norm scales), a 14.2× reduction vs. 32-KV-head FP8 or 16-KV-head BF16 GQA. To reach 1M tokens without YaRN frequency warping, global layers drop rotary embeddings (NoPE) and scale query logits smoothly with length via Clipped Scalable Softmax (SSMax):</p>
+<p>Global NoPE + Clipped Scalable Softmax</p>
+<p>s(p) = max(1, ((1 + (p + 1) / 2048) / 3)0.1), staying at 1.0 through 4,096 tokens and scaling smoothly across 262K and 1M contexts.</p>
+<p>Every attention layer also applies Exclusive Self-Attention (XSA) to project out each head’s own value vector so heads focus on cross-token retrieval rather than copying the current token, paired with gated norms and short causal convolutions.</p>
+<p>Multi-Stream Residuals and Engram Memory</p>
+<p>Single-stream residuals force deep MoE layers to overwrite shared features, while unconstrained multi-stream connections can diverge at scale. River-1-Base maintains 4 parallel residual streams stabilized by Doubly-Stochastic Hyper-Connections (DS-mHC)[2], using 20 Sinkhorn-Knopp steps in FP32 to keep stream-mixing weights norm-preserving across depth.</p>
+<p>To improve lexical and API recall without adding active FLOPs, Layers 1 and 30 prepend Engram conditional memory[3]: two lookup tables totaling 235B parameters, indexed by hashed canonical 2-, 3-, and 4-grams and gated against the layer’s hidden state. Engram tables sit in Grace host memory and stream over NVLink-C2C with negligible compute overhead.</p>
+<p>Zero-Shot Hyperparameter Transfer and Scaling</p>
+<p>At 2.66 trillion parameters, there is no budget for full-scale hyperparameter sweeps. Every learning rate, norm radius, and schedule rule was tuned on small proxies and transferred zero-shot to full scale.</p>
+<p>1 · Hyperball μP</p>
+<p>Zero-shot width transfer</p>
+<p>Pairing constant-radius Frobenius sphere optimizers (MuonH and AdamH)[4] with μP[5] keeps hidden-layer step sizes width-invariant while bounding readout and router logits without softcaps. Across proxy sweeps from width 512 to 3,072, the optimal learning rate stayed nearly flat (drift exponent −0.0035), transferring directly to width 8,192.</p>
+<p>2 · Polar Express</p>
+<p>Per-head orthogonalization</p>
+<p>Attention projections orthogonalize updates independently per head using 6-step Polar Express polynomials[6] instead of standard 5-step quintic iterations. Enabling it live during the run cut SwiGLU neuron dormancy rates by 40× to 70× and improved validation loss across nearly every domain.</p>
+<p>3 · Live Neuron Revival</p>
+<p>269.6B parameters across four waves</p>
+<p>Under sphere-constrained updates, quiet SwiGLU units gradually shrink toward zero norm, reaching 18.0% of FFN capacity early in the run. Across four checkpoint interventions, we split high-utilization neurons into dormant slots via exact function-preserving splits, reviving 269.6B parameters across the four waves and cutting final dormancy to 8.8% with zero loss jump.</p>
+<p>4 · Long-Context Curriculum</p>
+<p>16K → 262K → 1M native context</p>
+<p>River-1-Base trained on 14.05T tokens at 16K context (masking repeated boilerplate in git history while keeping it in context), extended to 262K across 1.19T long code, STEM, and book tokens, and finished with a 178B-token linear cooldown at native 1M context.</p>
+<p>57% MFU and 97.7% Goodput on 2,304 GB300s</p>
+<p>Training a 2.66T model with 1,536 experts per layer efficiently requires solving kernel launch overhead, collective contention, memory pressure, and frequent restarts. We co-designed our distributed training engine (Cork) and collective library (RuCCL) in Rust and CUDA specifically for NVIDIA GB300 NVL72 racks.</p>
+<p>River-1-Base sustained 57.3% BF16-equivalent MFU (~4,000 tokens/GPU/s) across 2,304 GB300 GPUs at 16K context and peaked at 57.7% document-masked MFU at 262K context. Steady-state training maintained 97.7% median rolling 24-hour goodput (99.7% peak, and 89.7% across all active stages including live kernel upgrades and neuron revivals).</p>
+<p>Five Engineering Pillars Behind the Stack</p>
+<p>1</p>
+<p>Ahead-of-time Rust compiler and CUDA graph replay (Cork)</p>
+<p>Cork compiles the 62-layer forward, backward, optimizer, and collective schedule into a static per-GPU CUDA graph backed by a single pre-allocated memory arena, with zero Python in the training loop.</p>
+<p>2</p>
+<p>Budgeted RuCCL collectives</p>
+<p>Standard NCCL collectives claim dozens of SMs and contend with concurrent matrix multiplies. RuCCL caps communication to 1–16 thread blocks, runs device-side All-to-All inside CUDA graphs with zero host sync, and pipelines reductions across NVLink and 4 RDMA rails per node, achieving 1.30× faster cross-rack AllReduce and 1.92× lower latency than NCCL 2.29.</p>
+<p>3</p>
+<p>Persistent MoE megakernel and dynamic expert replication</p>
+<p>A single persistent Blackwell MoE megakernel overlaps Tensor Core accumulation, peer returns, and fused SwiGLU quantization. Every step, dynamic…</p>
+  </article>
+  <p class="source-link"><a href="https://river.ai/river-1-base" rel="noreferrer">Continue reading at river.ai →</a></p>
+  <p class="permalink">Permalink: <a href="https://espipj.github.io/hn-newspaper-site/story/2027-01-02/51136885.html">https://espipj.github.io/hn-newspaper-site/story/2027-01-02/51136885.html</a></p>
+</main>
+<footer>
+  <p><strong>EPUB:</strong> <a href="https://github.com/espipj/hn-newspaper-site/releases/tag/hn-daily-2027-01-02">Download the 2027-01-02 edition from GitHub Releases</a></p>
+  <p><a href="../../index.html">Today</a> · <a href="../../archive/index.html">All editions</a> · <a href="https://github.com/espipj/hn-newspaper">Source</a> · <a href="../../privacy.html">Privacy</a> · <a href="../../terms.html">Terms</a> · <a href="https://news.ycombinator.com">Hacker News</a></p>
+  <p class="small">Generated 2 Jan 2027, 00:22 UTC. No JavaScript, cookies or tracking.</p>
+</footer>
+</body>
+</html>
